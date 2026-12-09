@@ -86,3 +86,13 @@ test('shoe bridge callout links to the lifespan calculator', () => {
   const ctaIdx = paceHtml.indexOf('href="/tools/shoe-lifespan-calculator"', bridgeIdx);
   assert.ok(ctaIdx > bridgeIdx && ctaIdx - bridgeIdx < 2000, 'lifespan link inside bridge section');
 });
+
+test('pace chart row loader uses time mode (pace inputs are hidden in pace mode)', () => {
+  // regression pin: in 'pace' mode the pace-input block is hidden and the math
+  // reads the time inputs, so loading a chart pace there is a user-facing no-op
+  const loaderIdx = paceHtml.indexOf('function loadPace');
+  assert.ok(loaderIdx > 0, 'loadPace present');
+  const block = paceHtml.slice(loaderIdx, loaderIdx + 600);
+  assert.ok(block.includes("state.mode = 'time'"), 'loadPace must switch to time mode');
+  assert.ok(!block.includes("state.mode = 'pace'"), 'loadPace must not use pace mode');
+});
