@@ -283,7 +283,8 @@
                 <a href="#features" class="nav-link transition-colors duration-200 hover:text-brand-orange" data-section="features">Features</a>
                 <a href="#how-it-works" class="nav-link transition-colors duration-200 hover:text-brand-orange" data-section="how-it-works">How it Works</a>
                 <a href="/shoes" class="nav-link transition-colors duration-200 hover:text-brand-orange inline-flex items-center gap-1.5">Shoe Leaderboard<span class="text-[9px] font-bold uppercase tracking-wider bg-orange-100 text-brand-orange px-1.5 py-0.5 rounded-full">Live</span></a>
-                <a href="/tools/shoe-lifespan-calculator" class="nav-link transition-colors duration-200 hover:text-brand-orange inline-flex items-center gap-1.5">Tools<span class="text-[9px] font-bold uppercase tracking-wider bg-orange-100 text-brand-orange px-1.5 py-0.5 rounded-full">New</span></a>
+                <a href="/tools/shoe-lifespan-calculator" class="nav-link transition-colors duration-200 hover:text-brand-orange">Shoe Lifespan</a>
+                <a href="/tools/pace-calculator" class="nav-link transition-colors duration-200 hover:text-brand-orange">Pace Calculator</a>
                 <a href="/blog" class="nav-link transition-colors duration-200 hover:text-brand-orange">Blog</a>
                 <a href="#faq" class="nav-link transition-colors duration-200 hover:text-brand-orange" data-section="faq">FAQ</a>
             </div>
@@ -713,6 +714,56 @@
     </section>
 
     <!-- BLOG -->
+    <!-- FREE RUNNER TOOLS -->
+    <section id="free-tools" class="py-24 bg-white border-b border-brand-border">
+        <div class="container mx-auto px-6 max-w-5xl">
+            <div class="text-center max-w-2xl mx-auto mb-12 reveal">
+                <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-50 border border-orange-100 text-brand-orange text-xs font-bold uppercase tracking-wider mb-6">Free Runner Tools</span>
+                <h2 class="text-3xl md:text-4xl font-bold text-brand-navy mb-4 tracking-tight">Free calculators, no sign-up needed</h2>
+                <p class="text-lg text-brand-slate">Two lightweight tools built for runners. And when you're ready to stop estimating, TreadLeft tracks it all automatically.</p>
+            </div>
+            <div class="grid md:grid-cols-2 gap-6">
+                <!-- Card 1: Shoe Lifespan -->
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-8 hover:-translate-y-1 transition duration-300 flex flex-col reveal">
+                    <div class="w-11 h-11 rounded-xl bg-orange-50 border border-orange-100 flex items-center justify-center mb-5">
+                        <i data-lucide="timer" class="w-5 h-5 text-brand-orange" aria-hidden="true"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-brand-navy mb-2">Running Shoe Lifespan Calculator</h3>
+                    <p class="text-brand-slate text-sm leading-relaxed mb-5 flex-1">Estimate retirement dates by shoe type, weight, surface &amp; rotation — in kilometres and miles, instantly.</p>
+                    <p class="text-[11px] font-bold uppercase tracking-wider text-brand-slate mb-2">Jump straight in with your shoe type</p>
+                    <div class="flex flex-wrap gap-2 mb-6">
+                        <a href="/tools/shoe-lifespan-calculator?category=daily-trainer" class="px-3 py-1.5 text-xs font-semibold rounded-full border border-brand-border bg-brand-light text-brand-slate hover:bg-brand-navy hover:text-white hover:border-brand-navy transition" data-cta="tool_click" data-cta-location="teaser_pill">Daily Trainer</a>
+                        <a href="/tools/shoe-lifespan-calculator?category=max-cushion" class="px-3 py-1.5 text-xs font-semibold rounded-full border border-brand-border bg-brand-light text-brand-slate hover:bg-brand-navy hover:text-white hover:border-brand-navy transition" data-cta="tool_click" data-cta-location="teaser_pill">Max Cushion</a>
+                        <a href="/tools/shoe-lifespan-calculator?category=tempo" class="px-3 py-1.5 text-xs font-semibold rounded-full border border-brand-border bg-brand-light text-brand-slate hover:bg-brand-navy hover:text-white hover:border-brand-navy transition" data-cta="tool_click" data-cta-location="teaser_pill">Tempo / Super Trainer</a>
+                        <a href="/tools/shoe-lifespan-calculator?category=carbon-race" class="px-3 py-1.5 text-xs font-semibold rounded-full border border-brand-border bg-brand-light text-brand-slate hover:bg-brand-navy hover:text-white hover:border-brand-navy transition" data-cta="tool_click" data-cta-location="teaser_pill">Carbon Race Shoe</a>
+                        <a href="/tools/shoe-lifespan-calculator?category=trail" class="px-3 py-1.5 text-xs font-semibold rounded-full border border-brand-border bg-brand-light text-brand-slate hover:bg-brand-navy hover:text-white hover:border-brand-navy transition" data-cta="tool_click" data-cta-location="teaser_pill">Trail Shoe</a>
+                    </div>
+                    <a href="/tools/shoe-lifespan-calculator" class="inline-flex items-center gap-2 text-brand-orange font-semibold text-sm hover:underline mt-auto" data-cta="tool_click" data-cta-location="teaser_card">
+                        Open the calculator <i data-lucide="arrow-right" class="w-4 h-4" aria-hidden="true"></i>
+                    </a>
+                </div>
+                <!-- Card 2: Pace & Split -->
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-8 hover:-translate-y-1 transition duration-300 flex flex-col reveal">
+                    <div class="w-11 h-11 rounded-xl bg-orange-50 border border-orange-100 flex items-center justify-center mb-5">
+                        <i data-lucide="gauge" class="w-5 h-5 text-brand-orange" aria-hidden="true"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-brand-navy mb-2">Pace &amp; Split Calculator</h3>
+                    <p class="text-brand-slate text-sm leading-relaxed mb-5 flex-1">Instant race paces, finish times, and cumulative km or mile splits for 5K through marathon — or any custom distance.</p>
+                    <div class="flex flex-wrap gap-2 mb-6">
+                        <span class="px-3 py-1.5 text-xs font-semibold rounded-full border border-brand-border bg-brand-light text-brand-slate">5K</span>
+                        <span class="px-3 py-1.5 text-xs font-semibold rounded-full border border-brand-border bg-brand-light text-brand-slate">10K</span>
+                        <span class="px-3 py-1.5 text-xs font-semibold rounded-full border border-brand-border bg-brand-light text-brand-slate">Half Marathon</span>
+                        <span class="px-3 py-1.5 text-xs font-semibold rounded-full border border-brand-border bg-brand-light text-brand-slate">Marathon</span>
+                        <span class="px-3 py-1.5 text-xs font-semibold rounded-full border border-brand-border bg-brand-light text-brand-slate">Custom</span>
+                    </div>
+                    <a href="/tools/pace-calculator" class="inline-flex items-center gap-2 text-brand-orange font-semibold text-sm hover:underline mt-auto" data-cta="tool_click" data-cta-location="teaser_card">
+                        Open the calculator <i data-lucide="arrow-right" class="w-4 h-4" aria-hidden="true"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <section id="journal" class="py-24 bg-slate-50 border-b border-slate-200">
         <div class="container mx-auto px-6 max-w-6xl">
             <div class="flex flex-col md:flex-row md:items-end md:justify-between mb-12 reveal">
