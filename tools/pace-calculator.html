@@ -321,7 +321,10 @@
       var names = { '5k': '5K', '10k': '10K', '10mile': '10 Mile', 'half': 'a half marathon', 'marathon': 'a marathon' };
       return names[state.raceKey];
     }
-    return state.distUnit === 'km' ? dKm + ' km' : C.kmToMiles(dKm).toFixed(1) + ' km (' + (state.distUnit === 'mi' ? 'custom' : 'custom') + ')';
+    if (state.distUnit === 'mi') {
+      return C.kmToMiles(dKm).toFixed(1).replace(/\.0$/, '') + ' mi';
+    }
+    return dKm + ' km';
   }
 
   Array.prototype.forEach.call(document.querySelectorAll('.mode-tab'), function (b) {
