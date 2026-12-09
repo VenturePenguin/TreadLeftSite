@@ -115,6 +115,35 @@
     <!-- NAV:END -->
 
 
+    <main class="pt-32 pb-24">
+        <div class="container mx-auto px-6 max-w-3xl">
+            <p class="text-xs font-bold uppercase tracking-wider text-brand-orange mb-3">Free Runner Tool</p>
+            <h1 class="text-3xl md:text-5xl font-extrabold tracking-tight mb-4">Pace &amp; Split Calculator</h1>
+            <p class="text-lg text-brand-slate mb-10">Calculate pace, finish time, or distance — with every split, instantly.</p>
+
+            <!-- MODE TABS -->
+            <div class="flex gap-2 mb-6">
+                <button type="button" class="mode-tab pill pill-active px-4 py-2 text-sm font-semibold rounded-full border border-brand-border bg-white text-brand-slate" data-mode="pace">Pace</button>
+                <button type="button" class="mode-tab pill px-4 py-2 text-sm font-semibold rounded-full border border-brand-border bg-white text-brand-slate" data-mode="time">Time</button>
+                <button type="button" class="mode-tab pill px-4 py-2 text-sm font-semibold rounded-full border border-brand-border bg-white text-brand-slate" data-mode="distance">Distance</button>
+            </div>
+
+            <div class="bg-white border border-brand-border rounded-3xl p-6 md:p-8 space-y-6">
+                <!-- Distance -->
+                <div id="distance-block">
+                    <label class="block text-xs font-bold uppercase tracking-wider text-brand-slate mb-3">Distance</label>
+                    <div id="distance-pills" class="flex flex-wrap gap-2 mb-3"></div>
+                    <div class="flex items-center gap-2">
+                        <input type="number" id="custom-distance" min="0.1" step="0.1" placeholder="Custom"
+                          class="w-28 px-3 py-2 text-sm border border-brand-border rounded-xl focus:outline-none focus:border-brand-orange">
+                        <div class="flex rounded-full border border-brand-border overflow-hidden text-xs">
+                            <button type="button" id="dist-unit-km" class="px-2.5 py-1 font-semibold bg-brand-navy text-white">km</button>
+                            <button type="button" id="dist-unit-mi" class="px-2.5 py-1 font-semibold bg-white text-brand-slate">mi</button>
+                        </div>
+                        <span class="text-xs text-brand-slate">custom distance</span>
+                    </div>
+                </div>
+
                 <!-- Time -->
                 <div id="time-block">
                     <label class="block text-xs font-bold uppercase tracking-wider text-brand-slate mb-3">Time</label>
