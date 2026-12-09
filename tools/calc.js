@@ -183,6 +183,23 @@
   }
 
   /**
+   * parseCategoryParam(search, validKeys) → category slug from a ?category=
+   * query string, or null when missing/invalid so callers fall back to the
+   * default. Accepts a full query string ("?category=trail") or bare value.
+   */
+  function parseCategoryParam(search, validKeys) {
+    if (!search) return null;
+    var qs = String(search).replace(/^\?/, '');
+    var value = null;
+    qs.split('&').forEach(function (pair) {
+      var kv = pair.split('=');
+      if (kv[0] === 'category') value = decodeURIComponent(kv[1] || '');
+    });
+    if (!value) return null;
+    return validKeys.indexOf(value) !== -1 ? value : null;
+  }
+
+  /**
    * formatCustomDistance(distanceKm, inputUnit) → compact label for a
    * custom-typed distance in the unit the user typed it: "5 mi" or "7.5 km".
    */
@@ -212,6 +229,7 @@
     timeFor: timeFor,
     distanceFor: distanceFor,
     splits: splits,
-    formatCustomDistance: formatCustomDistance
+    formatCustomDistance: formatCustomDistance,
+    parseCategoryParam: parseCategoryParam
   };
 });

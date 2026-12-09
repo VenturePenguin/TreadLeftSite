@@ -253,8 +253,9 @@
 <script>
 (function () {
   var C = window.TreadLeftCalc;
+  var initialCategory = C.parseCategoryParam(window.location.search, Object.keys(C.SHOE_CATEGORIES)) || 'daily-trainer';
   var state = {
-    category: 'daily-trainer',
+    category: initialCategory,
     weightKg: 75,
     weightUnit: 'kg',
     surface: 'road',

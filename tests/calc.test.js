@@ -123,3 +123,20 @@ test('formatCustomDistance labels custom miles in miles, not km', () => {
   assert.equal(C.formatCustomDistance(7.5, 'km'), '7.5 km');
   assert.equal(C.formatCustomDistance(C.milesToKm(3.1), 'mi'), '3.1 mi');
 });
+
+test('parseCategoryParam returns valid category slugs', () => {
+  const keys = Object.keys(C.SHOE_CATEGORIES);
+  assert.equal(C.parseCategoryParam('?category=trail', keys), 'trail');
+  assert.equal(C.parseCategoryParam('?category=carbon-race', keys), 'carbon-race');
+  assert.equal(C.parseCategoryParam('?foo=bar&category=tempo&x=1', keys), 'tempo');
+});
+
+test('parseCategoryParam returns null for invalid or missing params', () => {
+  const keys = Object.keys(C.SHOE_CATEGORIES);
+  assert.equal(C.parseCategoryParam('?category=nonsense', keys), null);
+  assert.equal(C.parseCategoryParam('?category=', keys), null);
+  assert.equal(C.parseCategoryParam('', keys), null);
+  assert.equal(C.parseCategoryParam('?foo=bar', keys), null);
+  assert.equal(C.parseCategoryParam(null, keys), null);
+  assert.equal(C.parseCategoryParam(undefined, keys), null);
+});
