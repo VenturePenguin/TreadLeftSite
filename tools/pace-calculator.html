@@ -346,7 +346,9 @@
       var sec = Number(row.getAttribute('data-pace-sec'));
       el('pace-m').value = Math.floor(sec / 60);
       el('pace-s').value = Math.round(sec % 60);
-      state.mode = 'pace';
+      // pace is only an INPUT in time mode — 'pace' mode hides the pace block
+      // and reads the time inputs instead
+      state.mode = 'time';
       refresh();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
