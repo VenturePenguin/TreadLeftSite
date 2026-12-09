@@ -6,7 +6,9 @@
   "scripts": {
     "build:css": "tailwindcss -i ./src/tailwind-input.css -o ./css/tailwind.min.css --minify",
     "sitemap": "node scripts/generate-sitemap.js",
-    "test": "node --test tests/*.test.js"
+    "test": "node --test tests/*.test.js",
+    "build:nav": "node scripts/build-nav.js",
+    "build": "npm run build:nav && npm run build:css"
   },
   "devDependencies": {
     "tailwindcss": "^3.4.19"
