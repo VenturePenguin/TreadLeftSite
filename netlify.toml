@@ -7,6 +7,16 @@
   status = 200
 
 [[redirects]]
+  from = "/tools/shoe-lifespan-calculator"
+  to = "/tools/shoe-lifespan-calculator.html"
+  status = 200
+
+[[redirects]]
+  from = "/tools/pace-calculator"
+  to = "/tools/pace-calculator.html"
+  status = 200
+
+[[redirects]]
   from = "/terms"
   to = "/legal-terms.html"
   status = 200

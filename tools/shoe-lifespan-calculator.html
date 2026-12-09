@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Running Shoe Lifespan Calculator — How Many Miles Will Your Shoes Last? | TreadLeft</title>
+    <meta name="description" content="Free running shoe lifespan calculator. Estimate exactly how many km or miles your trainers, carbon race shoes or trail shoes will last — based on your weight, surface, mileage and rotation — plus your projected retirement date.">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://www.treadleft.app/tools/shoe-lifespan-calculator">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="TreadLeft">
+    <meta property="og:title" content="Running Shoe Lifespan Calculator — How Many Miles Will Your Shoes Last?">
+    <meta property="og:description" content="Estimate your shoe's lifespan in km and miles, adjusted for your weight, surface and rotation — with a projected retirement date.">
+    <meta property="og:url" content="https://www.treadleft.app/tools/shoe-lifespan-calculator">
+    <meta name="twitter:card" content="summary">
+    <link rel="stylesheet" href="/css/tailwind.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/png" href="/favicon.png">
+    <meta name="apple-itunes-app" content="app-id=6756678478">
+    <script src="https://unpkg.com/lucide@1.31.0/dist/umd/lucide.min.js"></script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "Running Shoe Lifespan Calculator",
+      "url": "https://www.treadleft.app/tools/shoe-lifespan-calculator",
+      "applicationCategory": "HealthApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "Requires JavaScript",
+      "description": "Estimate how many kilometres or miles your running shoes will last based on shoe category, runner weight, surface, weekly mileage and rotation size, with a projected retirement date.",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "creator": { "@type": "Organization", "name": "TreadLeft", "url": "https://www.treadleft.app/" }
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How many miles do running shoes last?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Most running shoes last 300–500 miles (500–800 km). Durable daily trainers sit at the top of that range, tempo shoes fade around 250–370 miles (400–600 km), and carbon-plated race shoes lose their edge after just 150–220 miles (240–350 km) even when they still look new. Heavier runners and rough surfaces shorten lifespan; rotating two or more pairs extends it." }
+        },
+        {
+          "@type": "Question",
+          "name": "When should you replace carbon race shoes?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Replace carbon race shoes after roughly 150–220 miles (240–350 km) of use. PEBA superfoams lose measurable energy return long before the outsole shows wear, so the shoe can look brand new while feeling flat. Many runners reserve a fresh pair for goal races and retire older pairs to workout duty." }
+        },
+        {
+          "@type": "Question",
+          "name": "Does rotating running shoes make them last longer?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes. Midsole foam compresses during a run and needs roughly 24–48 hours to fully decompress. Running in the same pair every day means the foam never fully recovers, accelerating permanent compression. Rotating two or three pairs lets each midsole recover fully between uses and can extend total lifespan by around 10%, besides spreading impact stress across different muscle groups." }
+        },
+        {
+          "@type": "Question",
+          "name": "Does runner weight affect how long shoes last?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes. Heavier runners load the midsole with more force per step, so foam compresses and permanently packs out sooner. As a rule of thumb, a runner well above 75 kg can expect a noticeably shorter lifespan from the same shoe, while lighter runners often exceed the upper end of published ranges — one reason mileage ranges are always given as a span rather than a single number." }
+        }
+      ]
+    }
+    </script>
+    <style>
+      input[type="range"] { -webkit-appearance: none; appearance: none; height: 6px; border-radius: 9999px; background: #e2e8f0; outline: none; width: 100%; }
+      input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 22px; height: 22px; border-radius: 9999px; background: #f97316; cursor: pointer; border: 3px solid #fff; box-shadow: 0 1px 4px rgba(15,23,42,.25); }
+      input[type="range"]::-moz-range-thumb { width: 22px; height: 22px; border-radius: 9999px; background: #f97316; cursor: pointer; border: 3px solid #fff; box-shadow: 0 1px 4px rgba(15,23,42,.25); }
+      .pill { cursor: pointer; user-select: none; transition: all .15s ease; }
+      .pill-active { background: #0f172a !important; color: #fff !important; border-color: #0f172a !important; }
+    </style>
+</head>
+<body class="bg-brand-light text-brand-navy font-sans antialiased">
+    <nav class="fixed top-0 w-full bg-brand-light/80 backdrop-blur-md border-b border-brand-border z-50">
+    <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+        <a href="/" class="flex items-center gap-2"><svg class="w-8 h-8 text-brand-orange" viewBox="0 0 100 100" fill="currentColor" aria-hidden="true">
+    <rect x="45" y="10" width="30" height="8" rx="4" /><circle cx="35" cy="24" r="4" />
+    <rect x="42" y="20" width="24" height="8" rx="4" /><rect x="70" y="20" width="15" height="8" rx="4" />
+    <rect x="30" y="32" width="30" height="8" rx="4" /><rect x="64" y="32" width="22" height="8" rx="4" />
+    <rect x="25" y="44" width="20" height="8" rx="4" /><circle cx="50" cy="48" r="4" />
+    <rect x="58" y="44" width="24" height="8" rx="4" /><rect x="28" y="56" width="35" height="8" rx="4" />
+    <rect x="67" y="56" width="14" height="8" rx="4" /><rect x="22" y="68" width="24" height="8" rx="4" />
+    <rect x="50" y="68" width="28" height="8" rx="4" />
+    <g transform="rotate(-15 40 95)"><rect x="25" y="85" width="25" height="8" rx="4" />
+    <circle cx="56" cy="89" r="4" /><rect x="30" y="97" width="18" height="8" rx="4" />
+    <circle cx="54" cy="101" r="4" /><rect x="35" y="109" width="16" height="8" rx="4" /></g>
+</svg>
+            <span class="text-xl font-bold tracking-tight text-brand-navy">Tread<span class="text-brand-orange">Left</span></span>
+        </a>
+        <div class="flex items-center gap-5">
+            <a href="/tools/pace-calculator" class="hidden sm:inline text-sm font-medium text-brand-slate hover:text-brand-orange transition">Pace Calculator</a>
+            <a href="/shoes" class="hidden sm:inline-flex text-sm font-medium text-brand-slate hover:text-brand-orange transition items-center gap-1.5">Shoe Leaderboard<span class="text-[9px] font-bold uppercase tracking-wider bg-orange-100 text-brand-orange px-1.5 py-0.5 rounded-full">Live</span></a>
+            <a href="/" class="text-sm font-medium text-brand-slate hover:text-brand-orange transition"><span class="hidden sm:inline">← Back to home</span><span class="sm:hidden">← Home</span></a>
+        </div>
+    </div>
+</nav>
+
+    <!-- Compact sibling-tool row on small screens -->
+    <div class="sm:hidden fixed top-[68px] w-full bg-brand-light/80 backdrop-blur-md border-b border-brand-border z-40 px-6 py-2 flex gap-4">
+        <a href="/tools/pace-calculator" class="text-xs font-semibold text-brand-slate hover:text-brand-orange transition">Pace Calculator</a>
+        <a href="/shoes" class="text-xs font-semibold text-brand-slate hover:text-brand-orange transition inline-flex items-center gap-1">Shoe Leaderboard<span class="text-[8px] font-bold uppercase tracking-wider bg-orange-100 text-brand-orange px-1 py-0.5 rounded-full">Live</span></a>
+    </div>
+
+    <main class="pt-32 pb-24">
+        <div class="container mx-auto px-6 max-w-4xl">
+            <p class="text-xs font-bold uppercase tracking-wider text-brand-orange mb-3">Free Runner Tool</p>
+            <h1 class="text-3xl md:text-5xl font-extrabold tracking-tight mb-4">Running Shoe Lifespan Calculator</h1>
+            <p class="text-lg text-brand-slate mb-10 max-w-2xl">How many miles will <em>your</em> shoes actually last? Adjusted for your weight, surface and rotation — not just the box-average 300–500 mile rule.</p>
+
+            <div class="grid lg:grid-cols-2 gap-6 items-start">
+                <!-- INPUTS -->
+                <div class="bg-white border border-brand-border rounded-3xl p-6 md:p-8 space-y-7">
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-brand-slate mb-3">Shoe category</label>
+                        <div id="category-pills" class="flex flex-wrap gap-2"></div>
+                    </div>
+
+                    <div>
+                        <div class="flex justify-between items-center mb-3">
+                            <label class="text-xs font-bold uppercase tracking-wider text-brand-slate">Runner weight</label>
+                            <div class="flex items-center gap-2 text-xs">
+                                <span id="weight-value" class="font-bold text-brand-navy text-sm">75 kg</span>
+                                <div class="flex rounded-full border border-brand-border overflow-hidden">
+                                    <button type="button" id="weight-unit-kg" class="px-2 py-0.5 font-semibold bg-brand-navy text-white">kg</button>
+                                    <button type="button" id="weight-unit-lbs" class="px-2 py-0.5 font-semibold bg-white text-brand-slate">lbs</button>
+                                </div>
+                            </div>
+                        </div>
+                        <input type="range" id="weight-slider" min="45" max="120" step="1" value="75" aria-label="Runner weight">
+                        <div class="flex justify-between text-[11px] text-brand-slate mt-1"><span id="weight-min-label">45 kg</span><span id="weight-max-label">120 kg</span></div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-brand-slate mb-3">Primary surface</label>
+                        <div id="surface-pills" class="flex flex-wrap gap-2"></div>
+                    </div>
+
+                    <div>
+                        <div class="flex justify-between items-center mb-3">
+                            <label class="text-xs font-bold uppercase tracking-wider text-brand-slate">Weekly mileage</label>
+                            <div class="flex items-center gap-2 text-xs">
+                                <span id="mileage-value" class="font-bold text-brand-navy text-sm">40 km</span>
+                                <div class="flex rounded-full border border-brand-border overflow-hidden">
+                                    <button type="button" id="mileage-unit-km" class="px-2 py-0.5 font-semibold bg-brand-navy text-white">km</button>
+                                    <button type="button" id="mileage-unit-mi" class="px-2 py-0.5 font-semibold bg-white text-brand-slate">mi</button>
+                                </div>
+                            </div>
+                        </div>
+                        <input type="range" id="mileage-slider" min="5" max="140" step="1" value="40" aria-label="Weekly mileage">
+                        <div class="flex justify-between text-[11px] text-brand-slate mt-1"><span id="mileage-min-label">5 km</span><span id="mileage-max-label">140 km</span></div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-brand-slate mb-3">Rotation size</label>
+                        <div id="rotation-pills" class="flex flex-wrap gap-2"></div>
+                    </div>
+                </div>
+
+                <!-- OUTPUTS -->
+                <div class="space-y-6">
+                    <div class="bg-brand-navy text-white rounded-3xl p-6 md:p-8">
+                        <p class="text-xs font-bold uppercase tracking-widest text-slate-400 mb-2">Estimated total lifespan</p>
+                        <p id="result-range" class="text-3xl md:text-4xl font-extrabold tracking-tight mb-1">500–700 km</p>
+                        <p id="result-range-mi" class="text-lg text-slate-300 mb-6">310–435 miles</p>
+
+                        <div class="border-t border-white/10 pt-5">
+                            <p class="text-xs font-bold uppercase tracking-widest text-slate-400 mb-2">Projected retirement</p>
+                            <p id="result-date" class="text-xl font-bold">—</p>
+                            <p id="result-weeks" class="text-sm text-slate-400 mt-1">—</p>
+                        </div>
+
+                        <div class="border-t border-white/10 pt-5 mt-5">
+                            <p id="result-note" class="text-sm text-slate-300 leading-relaxed"></p>
+                        </div>
+                    </div>
+
+                    <div class="bg-white border-2 border-brand-orange/40 rounded-3xl p-6">
+                        <div class="flex items-start gap-3">
+                            <i data-lucide="smartphone" class="w-6 h-6 text-brand-orange shrink-0 mt-0.5" aria-hidden="true"></i>
+                            <div>
+                                <h2 class="font-bold text-brand-navy mb-1">Track this exact mileage automatically</h2>
+                                <p class="text-sm text-brand-slate mb-4">TreadLeft syncs with Strava &amp; Apple Health and counts every kilometre on every pair — so you retire shoes on data, not guesswork. Free download.</p>
+                                <div class="flex gap-2 flex-wrap">
+                                    <a href="https://apps.apple.com/app/treadleft/id6756678478" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 px-4 py-2 bg-brand-navy text-white text-xs font-bold rounded-full hover:bg-slate-800 transition" data-cta="app_store_click" data-cta-location="lifespan_tool">App Store</a>
+                                    <a href="https://play.google.com/store/apps/details?id=com.davidburns.treadleftapp&pcampaignid=web_share" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 px-4 py-2 bg-white border-2 border-brand-border text-brand-navy text-xs font-bold rounded-full hover:border-brand-orange transition" data-cta="google_play_click" data-cta-location="lifespan_tool">Google Play</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SEO / AI-EXTRACTION BLOCK -->
+            <section class="mt-16 bg-white border border-brand-border rounded-3xl p-6 md:p-10">
+                <h2 class="text-2xl font-extrabold tracking-tight mb-2">How long do running shoes last? Lifespan by shoe type</h2>
+                <p class="text-brand-slate mb-6">Baseline ranges for a 75 kg runner on road, before weight, surface and rotation adjustments.</p>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-sm">
+                        <thead>
+                            <tr class="text-left border-b border-brand-border">
+                                <th class="py-3 pr-4 font-bold text-brand-navy">Shoe type</th>
+                                <th class="py-3 pr-4 font-bold text-brand-navy">Lifespan (km)</th>
+                                <th class="py-3 pr-4 font-bold text-brand-navy">Lifespan (miles)</th>
+                                <th class="py-3 font-bold text-brand-navy hidden md:table-cell">What wears first</th>
+                            </tr>
+                        </thead>
+                        <tbody class="text-brand-slate">
+                            <tr class="border-b border-brand-border/60"><td class="py-3 pr-4 font-semibold text-brand-navy">Daily Trainer</td><td class="py-3 pr-4">500–700 km</td><td class="py-3 pr-4">310–435 mi</td><td class="py-3 hidden md:table-cell">Heel/forefoot outsole rubber, midsole compression</td></tr>
+                            <tr class="border-b border-brand-border/60"><td class="py-3 pr-4 font-semibold text-brand-navy">Max Cushion</td><td class="py-3 pr-4">550–750 km</td><td class="py-3 pr-4">340–465 mi</td><td class="py-3 hidden md:table-cell">Midsole pack-out under the heel</td></tr>
+                            <tr class="border-b border-brand-border/60"><td class="py-3 pr-4 font-semibold text-brand-navy">Tempo / Super Trainer</td><td class="py-3 pr-4">400–550 km</td><td class="py-3 pr-4">250–340 mi</td><td class="py-3 hidden md:table-cell">Loss of bounce, thinner outsole rubber</td></tr>
+                            <tr class="border-b border-brand-border/60"><td class="py-3 pr-4 font-semibold text-brand-navy">Carbon Race Shoe</td><td class="py-3 pr-4">200–350 km</td><td class="py-3 pr-4">125–220 mi</td><td class="py-3 hidden md:table-cell">PEBA foam energy return — long before visible wear</td></tr>
+                            <tr><td class="py-3 pr-4 font-semibold text-brand-navy">Trail Shoe</td><td class="py-3 pr-4">450–650 km</td><td class="py-3 pr-4">280–405 mi</td><td class="py-3 hidden md:table-cell">Outsole lugs and upper mesh before the foam</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h2 class="text-2xl font-extrabold tracking-tight mt-12 mb-6">Frequently asked questions</h2>
+                <div class="space-y-6">
+                    <div>
+                        <h3 class="font-bold text-brand-navy mb-1">How many miles do running shoes last?</h3>
+                        <p class="text-brand-slate text-sm leading-relaxed">Most running shoes last 300–500 miles (500–800 km). Durable daily trainers sit at the top of that range, tempo shoes fade around 250–370 miles, and carbon-plated race shoes lose their edge after just 150–220 miles — even when they still look new. Heavier runners and rough surfaces shorten lifespan; rotating two or more pairs extends it.</p>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-brand-navy mb-1">When should you replace carbon race shoes?</h3>
+                        <p class="text-brand-slate text-sm leading-relaxed">After roughly 150–220 miles (240–350 km). PEBA superfoams lose measurable energy return long before the outsole shows wear, so a carbon shoe can look brand new while feeling flat. Many runners keep a fresh pair for goal races and retire older ones to workout duty.</p>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-brand-navy mb-1">Does rotating shoes make them last longer?</h3>
+                        <p class="text-brand-slate text-sm leading-relaxed">Yes. Midsole foam compresses during a run and needs roughly 24–48 hours to fully decompress. Daily use of a single pair means the foam never fully recovers, accelerating permanent compression. Rotating two or three pairs can extend total lifespan by around 10% — and spreads impact stress across different muscle groups.</p>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-brand-navy mb-1">Does runner weight affect how long shoes last?</h3>
+                        <p class="text-brand-slate text-sm leading-relaxed">Yes. Heavier runners load the midsole with more force per step, so foam compresses and packs out sooner. Lighter runners often exceed the upper end of published ranges — one reason lifespan is always a span, never a single number.</p>
+                    </div>
+                </div>
+
+                <p class="text-sm text-brand-slate mt-10">Related: <a href="/blog/how-many-miles-do-running-shoes-last-shoe-rotation-guide" class="text-brand-orange font-semibold hover:underline">How many miles do running shoes last? Rotation guide</a> · <a href="/blog/the-48-hour-rule-why-your-midsole-foam-needs-a-rest-day" class="text-brand-orange font-semibold hover:underline">The 48-hour rule: why midsole foam needs a rest day</a> · <a href="/shoes" class="text-brand-orange font-semibold hover:underline">Shoe durability leaderboard</a></p>
+            </section>
+        </div>
+    </main>
+
+    <footer class="bg-white py-12 border-t border-brand-border">
+    <div class="container mx-auto px-6 text-center">
+        <p class="text-brand-slate text-sm mb-4">&copy; 2026 TreadLeft. Built for runners, by runners.</p>
+        <div class="flex justify-center gap-6">
+            <a href="/tools/pace-calculator" class="text-brand-slate hover:text-brand-orange transition text-sm">Pace Calculator</a>
+            <a href="/release-notes" class="text-brand-slate hover:text-brand-orange transition text-sm">Release Notes</a>
+            <a href="/legal-terms" class="text-brand-slate hover:text-brand-orange transition text-sm">Terms &amp; Conditions</a>
+            <a href="/legal-privacy" class="text-brand-slate hover:text-brand-orange transition text-sm">Privacy Policy</a>
+        </div>
+    </div>
+</footer>
+
+<script src="/tools/calc.js"></script>
+<script>
+(function () {
+  var C = window.TreadLeftCalc;
+  var state = {
+    category: 'daily-trainer',
+    weightKg: 75,
+    weightUnit: 'kg',
+    surface: 'road',
+    weeklyKm: 40,
+    mileageUnit: 'km',
+    rotation: 'single'
+  };
+
+  function el(id) { return document.getElementById(id); }
+
+  function buildPills(containerId, options, key) {
+    var container = el(containerId);
+    container.innerHTML = '';
+    options.forEach(function (opt) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = opt.label;
+      b.className = 'pill px-3 py-1.5 text-xs font-semibold rounded-full border border-brand-border bg-white text-brand-slate';
+      b.setAttribute('data-value', opt.value);
+      b.addEventListener('click', function () {
+        state[key] = opt.value;
+        refresh();
+      });
+      container.appendChild(b);
+    });
+  }
+
+  function paintPills(containerId, activeValue) {
+    Array.prototype.forEach.call(el(containerId).children, function (b) {
+      var active = b.getAttribute('data-value') === activeValue;
+      b.classList.toggle('pill-active', active);
+    });
+  }
+
+  function fmtDate(d) {
+    return d.toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' });
+  }
+
+  function refresh() {
+    paintPills('category-pills', state.category);
+    paintPills('surface-pills', state.surface);
+    paintPills('rotation-pills', state.rotation);
+
+    // weight display in current unit
+    var wDisp = state.weightUnit === 'kg' ? state.weightKg : C.lbsFromKg(state.weightKg);
+    el('weight-value').textContent = Math.round(wDisp) + (state.weightUnit === 'kg' ? ' kg' : ' lbs');
+    el('weight-min-label').textContent = state.weightUnit === 'kg' ? '45 kg' : '99 lbs';
+    el('weight-max-label').textContent = state.weightUnit === 'kg' ? '120 kg' : '265 lbs';
+
+    var mDisp = state.mileageUnit === 'km' ? state.weeklyKm : C.kmToMiles(state.weeklyKm);
+    el('mileage-value').textContent = Math.round(mDisp) + (state.mileageUnit === 'km' ? ' km' : ' mi');
+    el('mileage-min-label').textContent = state.mileageUnit === 'km' ? '5 km' : '3 mi';
+    el('mileage-max-label').textContent = state.mileageUnit === 'km' ? '140 km' : '87 mi';
+
+    var r = C.estimateLifespan({
+      category: state.category,
+      weightKg: state.weightKg,
+      surface: state.surface,
+      rotation: state.rotation
+    });
+
+    if (state.mileageUnit === 'mi') {
+      el('result-range').textContent = r.minMi + '–' + r.maxMi + ' miles';
+      el('result-range-mi').textContent = r.minKm + '–' + r.maxKm + ' km';
+    } else {
+      el('result-range').textContent = r.minKm + '–' + r.maxKm + ' km';
+      el('result-range-mi').textContent = r.minMi + '–' + r.maxMi + ' miles';
+    }
+
+    var dates = C.retirementDates({ minKm: r.minKm, maxKm: r.maxKm, weeklyKm: state.weeklyKm });
+    if (dates) {
+      el('result-date').textContent = fmtDate(dates.earliestDate) + ' — ' + fmtDate(dates.latestDate);
+      el('result-weeks').textContent = 'about ' + Math.round(dates.weeksMin) + '–' + Math.round(dates.weeksMax) + ' weeks at ' + Math.round(state.mileageUnit === 'km' ? state.weeklyKm : C.kmToMiles(state.weeklyKm)) + (state.mileageUnit === 'km' ? ' km' : ' mi') + '/week';
+    } else {
+      el('result-date').textContent = '—';
+      el('result-weeks').textContent = 'enter weekly mileage above';
+    }
+
+    var notes = [];
+    notes.push('Your ' + r.categoryLabel.toLowerCase() + ' midsole is a viscoelastic foam: every footstrike compresses it, and it needs roughly 24–48 hours to decompress back to full thickness.');
+    if (r.rotationBonus) {
+      notes.push('Because you rotate pairs, each midsole gets its recovery window — your range includes the ~10% foam-recovery bonus.');
+    } else {
+      notes.push('A single pair run daily never fully recovers between sessions — adding a second pair typically extends lifespan by ~10%.');
+    }
+    if (r.weightFactorVal < 0.97) {
+      notes.push('At your weight the foam carries more load per step, so expect the lower end of published ranges.');
+    } else if (r.weightFactorVal > 1.03) {
+      notes.push('Lighter runners load foam less per step — you may even beat the top of the range.');
+    }
+    el('result-note').textContent = notes.join(' ');
+  }
+
+  buildPills('category-pills', Object.keys(C.SHOE_CATEGORIES).map(function (k) {
+    return { value: k, label: C.SHOE_CATEGORIES[k].label };
+  }), 'category');
+  buildPills('surface-pills', Object.keys(C.SURFACE_FACTORS).map(function (k) {
+    return { value: k, label: C.SURFACE_FACTORS[k].label };
+  }), 'surface');
+  buildPills('rotation-pills', Object.keys(C.ROTATION_FACTORS).map(function (k) {
+    return { value: k, label: C.ROTATION_FACTORS[k].label };
+  }), 'rotation');
+
+  el('weight-slider').addEventListener('input', function () {
+    var v = Number(this.value);
+    state.weightKg = state.weightUnit === 'kg' ? v : C.kgFromLbs(v);
+    refresh();
+  });
+  el('mileage-slider').addEventListener('input', function () {
+    var v = Number(this.value);
+    state.weeklyKm = state.mileageUnit === 'km' ? v : C.milesToKm(v);
+    refresh();
+  });
+
+  function setWeightUnit(unit) {
+    if (unit === state.weightUnit) return;
+    state.weightUnit = unit;
+    // convert slider range/position into the new unit
+    var slider = el('weight-slider');
+    if (unit === 'lbs') {
+      slider.min = 99; slider.max = 265; slider.value = Math.round(C.lbsFromKg(state.weightKg));
+    } else {
+      slider.min = 45; slider.max = 120; slider.value = Math.round(state.weightKg);
+    }
+    el('weight-unit-kg').className = 'px-2 py-0.5 font-semibold ' + (unit === 'kg' ? 'bg-brand-navy text-white' : 'bg-white text-brand-slate');
+    el('weight-unit-lbs').className = 'px-2 py-0.5 font-semibold ' + (unit === 'lbs' ? 'bg-brand-navy text-white' : 'bg-white text-brand-slate');
+    refresh();
+  }
+  function setMileageUnit(unit) {
+    if (unit === state.mileageUnit) return;
+    state.mileageUnit = unit;
+    var slider = el('mileage-slider');
+    if (unit === 'mi') {
+      slider.min = 3; slider.max = 87; slider.value = Math.round(C.kmToMiles(state.weeklyKm));
+    } else {
+      slider.min = 5; slider.max = 140; slider.value = Math.round(state.weeklyKm);
+    }
+    el('mileage-unit-km').className = 'px-2 py-0.5 font-semibold ' + (unit === 'km' ? 'bg-brand-navy text-white' : 'bg-white text-brand-slate');
+    el('mileage-unit-mi').className = 'px-2 py-0.5 font-semibold ' + (unit === 'mi' ? 'bg-brand-navy text-white' : 'bg-white text-brand-slate');
+    refresh();
+  }
+  el('weight-unit-kg').addEventListener('click', function () { setWeightUnit('kg'); });
+  el('weight-unit-lbs').addEventListener('click', function () { setWeightUnit('lbs'); });
+  el('mileage-unit-km').addEventListener('click', function () { setMileageUnit('km'); });
+  el('mileage-unit-mi').addEventListener('click', function () { setMileageUnit('mi'); });
+
+  refresh();
+  if (window.lucide) lucide.createIcons();
+})();
+</script>
+</body>
+</html>

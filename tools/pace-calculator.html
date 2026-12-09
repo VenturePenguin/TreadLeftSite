@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Running Pace & Split Calculator — Pace, Time or Distance | TreadLeft</title>
+    <meta name="description" content="Free running pace calculator. Work out your pace, finish time or distance for 5K, 10K, half marathon and marathon — with a full km or mile split table.">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://www.treadleft.app/tools/pace-calculator">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="TreadLeft">
+    <meta property="og:title" content="Running Pace & Split Calculator">
+    <meta property="og:description" content="Calculate pace, time or distance for any race — with a full split table in km or miles.">
+    <meta property="og:url" content="https://www.treadleft.app/tools/pace-calculator">
+    <meta name="twitter:card" content="summary">
+    <link rel="stylesheet" href="/css/tailwind.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/png" href="/favicon.png">
+    <meta name="apple-itunes-app" content="app-id=6756678478">
+    <script src="https://unpkg.com/lucide@1.31.0/dist/umd/lucide.min.js"></script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "Running Pace & Split Calculator",
+      "url": "https://www.treadleft.app/tools/pace-calculator",
+      "applicationCategory": "HealthApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "Requires JavaScript",
+      "description": "Calculate running pace, finish time or distance for standard races and custom distances, with per-kilometre or per-mile split tables.",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "creator": { "@type": "Organization", "name": "TreadLeft", "url": "https://www.treadleft.app/" }
+    }
+    </script>
+    <style>
+      .pill { cursor: pointer; user-select: none; transition: all .15s ease; }
+      .pill-active { background: #0f172a !important; color: #fff !important; border-color: #0f172a !important; }
+      input[type="number"] { -moz-appearance: textfield; }
+      input::-webkit-outer-spin-button, input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+    </style>
+</head>
+<body class="bg-brand-light text-brand-navy font-sans antialiased">
+    <nav class="fixed top-0 w-full bg-brand-light/80 backdrop-blur-md border-b border-brand-border z-50">
+    <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+        <a href="/" class="flex items-center gap-2"><svg class="w-8 h-8 text-brand-orange" viewBox="0 0 100 100" fill="currentColor" aria-hidden="true">
+    <rect x="45" y="10" width="30" height="8" rx="4" /><circle cx="35" cy="24" r="4" />
+    <rect x="42" y="20" width="24" height="8" rx="4" /><rect x="70" y="20" width="15" height="8" rx="4" />
+    <rect x="30" y="32" width="30" height="8" rx="4" /><rect x="64" y="32" width="22" height="8" rx="4" />
+    <rect x="25" y="44" width="20" height="8" rx="4" /><circle cx="50" cy="48" r="4" />
+    <rect x="58" y="44" width="24" height="8" rx="4" /><rect x="28" y="56" width="35" height="8" rx="4" />
+    <rect x="67" y="56" width="14" height="8" rx="4" /><rect x="22" y="68" width="24" height="8" rx="4" />
+    <rect x="50" y="68" width="28" height="8" rx="4" />
+    <g transform="rotate(-15 40 95)"><rect x="25" y="85" width="25" height="8" rx="4" />
+    <circle cx="56" cy="89" r="4" /><rect x="30" y="97" width="18" height="8" rx="4" />
+    <circle cx="54" cy="101" r="4" /><rect x="35" y="109" width="16" height="8" rx="4" /></g>
+</svg>
+            <span class="text-xl font-bold tracking-tight text-brand-navy">Tread<span class="text-brand-orange">Left</span></span>
+        </a>
+        <div class="flex items-center gap-5">
+            <a href="/tools/shoe-lifespan-calculator" class="hidden sm:inline text-sm font-medium text-brand-slate hover:text-brand-orange transition">Shoe Lifespan Calculator</a>
+            <a href="/shoes" class="hidden md:inline-flex text-sm font-medium text-brand-slate hover:text-brand-orange transition items-center gap-1.5">Shoe Leaderboard<span class="text-[9px] font-bold uppercase tracking-wider bg-orange-100 text-brand-orange px-1.5 py-0.5 rounded-full">Live</span></a>
+            <a href="/" class="text-sm font-medium text-brand-slate hover:text-brand-orange transition"><span class="hidden sm:inline">← Back to home</span><span class="sm:hidden">← Home</span></a>
+        </div>
+    </div>
+</nav>
+
+    <!-- Compact sibling-tool row on small screens -->
+    <div class="sm:hidden fixed top-[68px] w-full bg-brand-light/80 backdrop-blur-md border-b border-brand-border z-40 px-6 py-2 flex gap-4">
+        <a href="/tools/shoe-lifespan-calculator" class="text-xs font-semibold text-brand-slate hover:text-brand-orange transition">Shoe Lifespan</a>
+        <a href="/shoes" class="text-xs font-semibold text-brand-slate hover:text-brand-orange transition inline-flex items-center gap-1">Shoe Leaderboard<span class="text-[8px] font-bold uppercase tracking-wider bg-orange-100 text-brand-orange px-1 py-0.5 rounded-full">Live</span></a>
+    </div>
+
+    <main class="pt-32 pb-24">
+        <div class="container mx-auto px-6 max-w-3xl">
+            <p class="text-xs font-bold uppercase tracking-wider text-brand-orange mb-3">Free Runner Tool</p>
+            <h1 class="text-3xl md:text-5xl font-extrabold tracking-tight mb-4">Pace &amp; Split Calculator</h1>
+            <p class="text-lg text-brand-slate mb-10">Calculate pace, finish time, or distance — with every split, instantly.</p>
+
+            <!-- MODE TABS -->
+            <div class="flex gap-2 mb-6">
+                <button type="button" class="mode-tab pill pill-active px-4 py-2 text-sm font-semibold rounded-full border border-brand-border bg-white text-brand-slate" data-mode="pace">Pace</button>
+                <button type="button" class="mode-tab pill px-4 py-2 text-sm font-semibold rounded-full border border-brand-border bg-white text-brand-slate" data-mode="time">Time</button>
+                <button type="button" class="mode-tab pill px-4 py-2 text-sm font-semibold rounded-full border border-brand-border bg-white text-brand-slate" data-mode="distance">Distance</button>
+            </div>
+
+            <div class="bg-white border border-brand-border rounded-3xl p-6 md:p-8 space-y-6">
+                <!-- Distance -->
+                <div id="distance-block">
+                    <label class="block text-xs font-bold uppercase tracking-wider text-brand-slate mb-3">Distance</label>
+                    <div id="distance-pills" class="flex flex-wrap gap-2 mb-3"></div>
+                    <div class="flex items-center gap-2">
+                        <input type="number" id="custom-distance" min="0.1" step="0.1" placeholder="Custom"
+                          class="w-28 px-3 py-2 text-sm border border-brand-border rounded-xl focus:outline-none focus:border-brand-orange">
+                        <div class="flex rounded-full border border-brand-border overflow-hidden text-xs">
+                            <button type="button" id="dist-unit-km" class="px-2.5 py-1 font-semibold bg-brand-navy text-white">km</button>
+                            <button type="button" id="dist-unit-mi" class="px-2.5 py-1 font-semibold bg-white text-brand-slate">mi</button>
+                        </div>
+                        <span class="text-xs text-brand-slate">custom distance</span>
+                    </div>
+                </div>
+
+                <!-- Time -->
+                <div id="time-block">
+                    <label class="block text-xs font-bold uppercase tracking-wider text-brand-slate mb-3">Time</label>
+                    <div class="flex items-center gap-2">
+                        <div class="flex items-center gap-1">
+                            <input type="number" id="time-h" min="0" max="24" placeholder="0" class="w-16 px-3 py-2 text-sm border border-brand-border rounded-xl text-center focus:outline-none focus:border-brand-orange">
+                            <span class="text-xs text-brand-slate">h</span>
+                        </div>
+                        <div class="flex items-center gap-1">
+                            <input type="number" id="time-m" min="0" max="59" placeholder="25" class="w-16 px-3 py-2 text-sm border border-brand-border rounded-xl text-center focus:outline-none focus:border-brand-orange">
+                            <span class="text-xs text-brand-slate">m</span>
+                        </div>
+                        <div class="flex items-center gap-1">
+                            <input type="number" id="time-s" min="0" max="59" placeholder="0" class="w-16 px-3 py-2 text-sm border border-brand-border rounded-xl text-center focus:outline-none focus:border-brand-orange">
+                            <span class="text-xs text-brand-slate">s</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pace -->
+                <div id="pace-block" class="hidden">
+                    <label class="block text-xs font-bold uppercase tracking-wider text-brand-slate mb-3">Pace</label>
+                    <div class="flex items-center gap-2">
+                        <div class="flex items-center gap-1">
+                            <input type="number" id="pace-m" min="0" max="30" placeholder="5" class="w-16 px-3 py-2 text-sm border border-brand-border rounded-xl text-center focus:outline-none focus:border-brand-orange">
+                            <span class="text-xs text-brand-slate">min</span>
+                        </div>
+                        <div class="flex items-center gap-1">
+                            <input type="number" id="pace-s" min="0" max="59" placeholder="0" class="w-16 px-3 py-2 text-sm border border-brand-border rounded-xl text-center focus:outline-none focus:border-brand-orange">
+                            <span class="text-xs text-brand-slate">sec</span>
+                        </div>
+                        <span class="text-xs text-brand-slate" id="pace-unit-label">per km</span>
+                    </div>
+                </div>
+
+                <!-- Split unit -->
+                <div class="flex items-center gap-3 pt-2 border-t border-brand-border">
+                    <span class="text-xs font-bold uppercase tracking-wider text-brand-slate">Splits in</span>
+                    <div class="flex rounded-full border border-brand-border overflow-hidden text-xs">
+                        <button type="button" id="split-unit-km" class="px-2.5 py-1 font-semibold bg-brand-navy text-white">per km</button>
+                        <button type="button" id="split-unit-mi" class="px-2.5 py-1 font-semibold bg-white text-brand-slate">per mile</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- RESULT -->
+            <div id="result-card" class="bg-brand-navy text-white rounded-3xl p-6 md:p-8 mt-6 hidden">
+                <p class="text-xs font-bold uppercase tracking-widest text-slate-400 mb-2" id="result-label">Your pace</p>
+                <p id="result-main" class="text-3xl md:text-4xl font-extrabold tracking-tight mb-1">—</p>
+                <p id="result-alt" class="text-sm text-slate-300">—</p>
+            </div>
+
+            <!-- SPLITS -->
+            <div id="splits-card" class="bg-white border border-brand-border rounded-3xl p-6 md:p-8 mt-6 hidden">
+                <h2 class="font-bold text-brand-navy mb-4">Split table <span id="splits-unit-label" class="text-brand-slate font-normal text-sm"></span></h2>
+                <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-x-6 gap-y-1.5 text-sm" id="splits-grid"></div>
+            </div>
+
+            <!-- CTA -->
+            <div class="bg-white border-2 border-brand-orange/40 rounded-3xl p-6 mt-8">
+                <div class="flex items-start gap-3">
+                    <i data-lucide="smartphone" class="w-6 h-6 text-brand-orange shrink-0 mt-0.5" aria-hidden="true"></i>
+                    <div>
+                        <h2 class="font-bold text-brand-navy mb-1">See your real pace trends, automatically</h2>
+                        <p class="text-sm text-brand-slate mb-4">TreadLeft syncs every run from Strava &amp; Apple Health — pacing, shoe mileage and injury-risk analytics with zero manual logging. Free download.</p>
+                        <div class="flex gap-2 flex-wrap">
+                            <a href="https://apps.apple.com/app/treadleft/id6756678478" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 px-4 py-2 bg-brand-navy text-white text-xs font-bold rounded-full hover:bg-slate-800 transition" data-cta="app_store_click" data-cta-location="pace_tool">App Store</a>
+                            <a href="https://play.google.com/store/apps/details?id=com.davidburns.treadleftapp&pcampaignid=web_share" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 px-4 py-2 bg-white border-2 border-brand-border text-brand-navy text-xs font-bold rounded-full hover:border-brand-orange transition" data-cta="google_play_click" data-cta-location="pace_tool">Google Play</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="bg-white py-12 border-t border-brand-border">
+    <div class="container mx-auto px-6 text-center">
+        <p class="text-brand-slate text-sm mb-4">&copy; 2026 TreadLeft. Built for runners, by runners.</p>
+        <div class="flex justify-center gap-6">
+            <a href="/tools/shoe-lifespan-calculator" class="text-brand-slate hover:text-brand-orange transition text-sm">Shoe Lifespan Calculator</a>
+            <a href="/release-notes" class="text-brand-slate hover:text-brand-orange transition text-sm">Release Notes</a>
+            <a href="/legal-terms" class="text-brand-slate hover:text-brand-orange transition text-sm">Terms &amp; Conditions</a>
+            <a href="/legal-privacy" class="text-brand-slate hover:text-brand-orange transition text-sm">Privacy Policy</a>
+        </div>
+    </div>
+</footer>
+
+<script src="/tools/calc.js"></script>
+<script>
+(function () {
+  var C = window.TreadLeftCalc;
+  var state = {
+    mode: 'pace',           // what we're solving for
+    raceKey: '5k',
+    customKm: null,         // custom distance in km when set
+    distUnit: 'km',         // unit the custom input is typed in
+    splitUnit: 'km'
+  };
+
+  function el(id) { return document.getElementById(id); }
+  function num(id) { var v = parseFloat(el(id).value); return isFinite(v) ? v : 0; }
+
+  var RACES = [
+    { key: '5k', label: '5K' },
+    { key: '10k', label: '10K' },
+    { key: '10mile', label: '10 Mile' },
+    { key: 'half', label: 'Half Marathon' },
+    { key: 'marathon', label: 'Marathon' }
+  ];
+
+  function buildDistancePills() {
+    var c = el('distance-pills');
+    c.innerHTML = '';
+    RACES.forEach(function (r) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = r.label;
+      b.className = 'pill px-3 py-1.5 text-xs font-semibold rounded-full border border-brand-border bg-white text-brand-slate';
+      b.setAttribute('data-key', r.key);
+      b.addEventListener('click', function () {
+        state.raceKey = r.key;
+        state.customKm = null;
+        el('custom-distance').value = '';
+        refresh();
+      });
+      c.appendChild(b);
+    });
+  }
+
+  function paintDistancePills() {
+    Array.prototype.forEach.call(el('distance-pills').children, function (b) {
+      b.classList.toggle('pill-active', !state.customKm && b.getAttribute('data-key') === state.raceKey);
+    });
+  }
+
+  function distanceKm() {
+    if (state.customKm && state.customKm > 0) return state.customKm;
+    return C.RACE_DISTANCES_KM[state.raceKey];
+  }
+
+  function timeSeconds() {
+    return num('time-h') * 3600 + num('time-m') * 60 + num('time-s');
+  }
+
+  function paceSeconds() {
+    return num('pace-m') * 60 + num('pace-s');
+  }
+
+  function refresh() {
+    paintDistancePills();
+
+    // mode-dependent visibility
+    el('distance-block').classList.toggle('hidden', state.mode === 'distance');
+    el('time-block').classList.toggle('hidden', state.mode === 'time');
+    el('pace-block').classList.toggle('hidden', state.mode === 'pace');
+    Array.prototype.forEach.call(document.querySelectorAll('.mode-tab'), function (b) {
+      b.classList.toggle('pill-active', b.getAttribute('data-mode') === state.mode);
+    });
+    el('pace-unit-label').textContent = 'per ' + (state.splitUnit === 'mi' ? 'mile' : 'km');
+
+    var dKm = distanceKm();
+    var result = null;
+
+    if (state.mode === 'pace') {
+      var t = timeSeconds();
+      if (t > 0 && dKm > 0) {
+        var pSec = C.paceFor(dKm, t, state.splitUnit);
+        var altUnit = state.splitUnit === 'km' ? 'mi' : 'km';
+        var pAlt = C.paceFor(dKm, t, altUnit);
+        result = {
+          label: 'Your pace',
+          main: C.formatPace(pSec) + ' /' + state.splitUnit,
+          alt: C.formatPace(pAlt) + ' /' + altUnit + ' · finish ' + C.formatTime(t) + ' for ' + distLabel(dKm),
+          splitsData: { dKm: dKm, t: t }
+        };
+      }
+    } else if (state.mode === 'time') {
+      var p = paceSeconds();
+      if (p > 0 && dKm > 0) {
+        var tt = C.timeFor(dKm, p, state.splitUnit);
+        result = {
+          label: 'Your finish time',
+          main: C.formatTime(tt),
+          alt: distLabel(dKm) + ' at ' + C.formatPace(p) + ' /' + state.splitUnit,
+          splitsData: { dKm: dKm, t: tt }
+        };
+      }
+    } else {
+      var tt2 = timeSeconds();
+      var p2 = paceSeconds();
+      if (tt2 > 0 && p2 > 0) {
+        var dk = C.distanceFor(tt2, p2, state.splitUnit);
+        result = {
+          label: 'Distance covered',
+          main: dk.toFixed(2) + ' km',
+          alt: C.kmToMiles(dk).toFixed(2) + ' miles in ' + C.formatTime(tt2) + ' at ' + C.formatPace(p2) + ' /' + state.splitUnit,
+          splitsData: null
+        };
+      }
+    }
+
+    var card = el('result-card');
+    if (result) {
+      card.classList.remove('hidden');
+      el('result-label').textContent = result.label;
+      el('result-main').textContent = result.main;
+      el('result-alt').textContent = result.alt;
+    } else {
+      card.classList.add('hidden');
+    }
+
+    var sc = el('splits-card');
+    if (result && result.splitsData) {
+      var rows = C.splits(result.splitsData.dKm, result.splitsData.t, state.splitUnit);
+      el('splits-unit-label').textContent = '(cumulative, per ' + (state.splitUnit === 'mi' ? 'mile' : 'km') + ')';
+      el('splits-grid').innerHTML = rows.map(function (r) {
+        return '<div class="flex justify-between border-b border-brand-border/50 py-1"><span class="text-brand-slate">' + r.label + '</span><span class="font-semibold text-brand-navy tabular-nums">' + r.cumulative + '</span></div>';
+      }).join('');
+      sc.classList.remove('hidden');
+    } else {
+      sc.classList.add('hidden');
+    }
+  }
+
+  function distLabel(dKm) {
+    if (!state.customKm) {
+      var names = { '5k': '5K', '10k': '10K', '10mile': '10 Mile', 'half': 'a half marathon', 'marathon': 'a marathon' };
+      return names[state.raceKey];
+    }
+    return C.formatCustomDistance(dKm, state.distUnit);
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll('.mode-tab'), function (b) {
+    b.addEventListener('click', function () {
+      state.mode = b.getAttribute('data-mode');
+      refresh();
+    });
+  });
+
+  el('custom-distance').addEventListener('input', function () {
+    var v = parseFloat(this.value);
+    if (isFinite(v) && v > 0) {
+      state.customKm = state.distUnit === 'km' ? v : C.milesToKm(v);
+    } else {
+      state.customKm = null;
+    }
+    refresh();
+  });
+
+  ['time-h', 'time-m', 'time-s', 'pace-m', 'pace-s'].forEach(function (id) {
+    el(id).addEventListener('input', refresh);
+  });
+
+  function wireUnitPair(aId, bId, key, applyUnit) {
+    el(aId).addEventListener('click', function () { applyUnit('km'); });
+    el(bId).addEventListener('click', function () { applyUnit('mi'); });
+  }
+
+  function paintUnits(aId, bId, unit) {
+    el(aId).className = 'px-2.5 py-1 font-semibold ' + (unit === 'km' ? 'bg-brand-navy text-white' : 'bg-white text-brand-slate');
+    el(bId).className = 'px-2.5 py-1 font-semibold ' + (unit === 'mi' ? 'bg-brand-navy text-white' : 'bg-white text-brand-slate');
+  }
+
+  wireUnitPair('dist-unit-km', 'dist-unit-mi', 'distUnit', function (u) {
+    state.distUnit = u;
+    paintUnits('dist-unit-km', 'dist-unit-mi', u);
+    // re-interpret typed custom value in the new unit
+    var v = parseFloat(el('custom-distance').value);
+    if (isFinite(v) && v > 0) state.customKm = u === 'km' ? v : C.milesToKm(v);
+    refresh();
+  });
+  wireUnitPair('split-unit-km', 'split-unit-mi', 'splitUnit', function (u) {
+    state.splitUnit = u;
+    paintUnits('split-unit-km', 'split-unit-mi', u);
+    refresh();
+  });
+
+  buildDistancePills();
+  el('time-h').value = 0; el('time-m').value = 25; el('time-s').value = 0;
+  refresh();
+  if (window.lucide) lucide.createIcons();
+})();
+</script>
+</body>
+</html>

@@ -9,6 +9,7 @@ module.exports = {
     "./shoes.html",
     "./blog.html",
     "./blog/*.html",
+    "./tools/*.html",
   ],
   theme: {
     extend: {

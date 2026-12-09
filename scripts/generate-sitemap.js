@@ -18,6 +18,8 @@ const STATIC_PAGES = [
   { loc: '/', changefreq: 'weekly', priority: '1.0' },
   { loc: '/shoes', changefreq: 'daily', priority: '0.8' },
   { loc: '/blog', changefreq: 'weekly', priority: '0.7' },
+  { loc: '/tools/shoe-lifespan-calculator', changefreq: 'monthly', priority: '0.8' },
+  { loc: '/tools/pace-calculator', changefreq: 'monthly', priority: '0.8' },
   { loc: '/release-notes', changefreq: 'weekly', priority: '0.6' },
   { loc: '/legal-privacy', changefreq: 'monthly', priority: '0.3' },
   { loc: '/legal-terms', changefreq: 'monthly', priority: '0.3' },
