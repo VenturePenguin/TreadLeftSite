@@ -57,11 +57,18 @@
             <span class="text-xl font-bold tracking-tight text-brand-navy">Tread<span class="text-brand-orange">Left</span></span>
         </a>
         <div class="flex items-center gap-5">
-            <a href="/tools/shoe-lifespan-calculator" class="text-sm font-medium text-brand-slate hover:text-brand-orange transition">Shoe Lifespan Calculator</a>
-            <a href="/" class="text-sm font-medium text-brand-slate hover:text-brand-orange transition">← Back to home</a>
+            <a href="/tools/shoe-lifespan-calculator" class="hidden sm:inline text-sm font-medium text-brand-slate hover:text-brand-orange transition">Shoe Lifespan Calculator</a>
+            <a href="/shoes" class="hidden md:inline-flex text-sm font-medium text-brand-slate hover:text-brand-orange transition items-center gap-1.5">Shoe Leaderboard<span class="text-[9px] font-bold uppercase tracking-wider bg-orange-100 text-brand-orange px-1.5 py-0.5 rounded-full">Live</span></a>
+            <a href="/" class="text-sm font-medium text-brand-slate hover:text-brand-orange transition"><span class="hidden sm:inline">← Back to home</span><span class="sm:hidden">← Home</span></a>
         </div>
     </div>
 </nav>
+
+    <!-- Compact sibling-tool row on small screens -->
+    <div class="sm:hidden fixed top-[68px] w-full bg-brand-light/80 backdrop-blur-md border-b border-brand-border z-40 px-6 py-2 flex gap-4">
+        <a href="/tools/shoe-lifespan-calculator" class="text-xs font-semibold text-brand-slate hover:text-brand-orange transition">Shoe Lifespan</a>
+        <a href="/shoes" class="text-xs font-semibold text-brand-slate hover:text-brand-orange transition inline-flex items-center gap-1">Shoe Leaderboard<span class="text-[8px] font-bold uppercase tracking-wider bg-orange-100 text-brand-orange px-1 py-0.5 rounded-full">Live</span></a>
+    </div>
 
     <main class="pt-32 pb-24">
         <div class="container mx-auto px-6 max-w-3xl">
@@ -321,10 +328,7 @@
       var names = { '5k': '5K', '10k': '10K', '10mile': '10 Mile', 'half': 'a half marathon', 'marathon': 'a marathon' };
       return names[state.raceKey];
     }
-    if (state.distUnit === 'mi') {
-      return C.kmToMiles(dKm).toFixed(1).replace(/\.0$/, '') + ' mi';
-    }
-    return dKm + ' km';
+    return C.formatCustomDistance(dKm, state.distUnit);
   }
 
   Array.prototype.forEach.call(document.querySelectorAll('.mode-tab'), function (b) {

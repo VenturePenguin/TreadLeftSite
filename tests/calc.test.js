@@ -115,3 +115,11 @@ test('formatTime handles hours and sub-hour', () => {
   assert.equal(C.formatTime(3661), '1:01:01');
   assert.equal(C.formatTime(0), '0:00');
 });
+
+test('formatCustomDistance labels custom miles in miles, not km', () => {
+  // 5 typed miles == 8.0467 km — must print as miles
+  const fiveMiInKm = C.milesToKm(5);
+  assert.equal(C.formatCustomDistance(fiveMiInKm, 'mi'), '5 mi');
+  assert.equal(C.formatCustomDistance(7.5, 'km'), '7.5 km');
+  assert.equal(C.formatCustomDistance(C.milesToKm(3.1), 'mi'), '3.1 mi');
+});

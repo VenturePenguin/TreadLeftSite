@@ -182,6 +182,17 @@
     });
   }
 
+  /**
+   * formatCustomDistance(distanceKm, inputUnit) → compact label for a
+   * custom-typed distance in the unit the user typed it: "5 mi" or "7.5 km".
+   */
+  function formatCustomDistance(distanceKm, inputUnit) {
+    if (inputUnit === 'mi') {
+      return kmToMiles(distanceKm).toFixed(1).replace(/\.0$/, '') + ' mi';
+    }
+    return (Math.round(distanceKm * 10) / 10) + ' km';
+  }
+
   return {
     KM_PER_MILE: KM_PER_MILE,
     SHOE_CATEGORIES: SHOE_CATEGORIES,
@@ -200,6 +211,7 @@
     paceFor: paceFor,
     timeFor: timeFor,
     distanceFor: distanceFor,
-    splits: splits
+    splits: splits,
+    formatCustomDistance: formatCustomDistance
   };
 });
