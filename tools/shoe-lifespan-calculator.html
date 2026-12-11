@@ -279,6 +279,72 @@
 
                 <p class="text-sm text-brand-slate mt-10">Related: <a href="/blog/how-many-miles-do-running-shoes-last-shoe-rotation-guide" class="text-brand-orange font-semibold hover:underline">How many miles do running shoes last? Rotation guide</a> · <a href="/blog/the-48-hour-rule-why-your-midsole-foam-needs-a-rest-day" class="text-brand-orange font-semibold hover:underline">The 48-hour rule: why midsole foam needs a rest day</a> · <a href="/shoes" class="text-brand-orange font-semibold hover:underline">Shoe durability leaderboard</a></p>
             </section>
+
+            <!-- METHODOLOGY -->
+            <section class="mt-16 bg-white border border-brand-border rounded-3xl p-6 md:p-10" id="methodology">
+                <h2 class="text-2xl font-extrabold tracking-tight mb-2">How we calculate shoe lifespan</h2>
+                <p class="text-brand-slate mb-8">Every number above is computed live from this exact model — no black box. The formula: <span class="font-semibold text-brand-navy">base range × weight factor × surface factor × rotation factor</span>, rounded to the nearest 10 km / 5 miles.</p>
+
+                <div class="grid md:grid-cols-2 gap-6">
+                    <!-- Base ranges -->
+                    <div class="border border-brand-border rounded-2xl p-5">
+                        <h3 class="font-bold text-brand-navy text-sm uppercase tracking-wider mb-3">1 · Base range by shoe type</h3>
+                        <p class="text-brand-slate text-sm mb-3">Starting point for a 75 kg runner on road, single pair:</p>
+                        <ul class="text-sm text-brand-slate space-y-1.5">
+                            <li class="flex justify-between"><span>Daily Trainer</span><span class="font-semibold text-brand-navy">500–700 km</span></li>
+                            <li class="flex justify-between"><span>Max Cushion</span><span class="font-semibold text-brand-navy">550–750 km</span></li>
+                            <li class="flex justify-between"><span>Tempo / Super Trainer</span><span class="font-semibold text-brand-navy">400–550 km</span></li>
+                            <li class="flex justify-between"><span>Carbon Race Shoe</span><span class="font-semibold text-brand-navy">200–350 km</span></li>
+                            <li class="flex justify-between"><span>Trail Shoe</span><span class="font-semibold text-brand-navy">450–650 km</span></li>
+                        </ul>
+                    </div>
+                    <!-- Weight -->
+                    <div class="border border-brand-border rounded-2xl p-5">
+                        <h3 class="font-bold text-brand-navy text-sm uppercase tracking-wider mb-3">2 · Runner weight adjustment</h3>
+                        <p class="text-brand-slate text-sm leading-relaxed">Neutral at <span class="font-semibold text-brand-navy">75 kg</span>. Foam compression load scales roughly linearly with body mass: each kilogram above or below 75 kg adjusts lifespan by <span class="font-semibold text-brand-navy">0.4%</span> — heavier runners compress midsole foam further per stride, so it fatigues sooner. The adjustment is capped between <span class="font-semibold text-brand-navy">×0.78</span> and <span class="font-semibold text-brand-navy">×1.12</span> so extreme inputs can't produce unrealistic numbers.</p>
+                    </div>
+                    <!-- Surface -->
+                    <div class="border border-brand-border rounded-2xl p-5">
+                        <h3 class="font-bold text-brand-navy text-sm uppercase tracking-wider mb-3">3 · Surface factor</h3>
+                        <ul class="text-sm text-brand-slate space-y-1.5">
+                            <li class="flex justify-between"><span>Road / Tarmac</span><span class="font-semibold text-brand-navy">baseline (×1.00)</span></li>
+                            <li class="flex justify-between"><span>Treadmill</span><span class="font-semibold text-brand-navy">+10% (×1.10)</span></li>
+                            <li class="flex justify-between"><span>Mixed</span><span class="font-semibold text-brand-navy">−5% (×0.95)</span></li>
+                            <li class="flex justify-between"><span>Technical Trail</span><span class="font-semibold text-brand-navy">−15% (×0.85)</span></li>
+                        </ul>
+                        <p class="text-brand-slate text-sm mt-3 leading-relaxed">Treadmills are controlled and low-abrasion; technical trails add abrasion, water exposure and upper damage.</p>
+                    </div>
+                    <!-- Rotation -->
+                    <div class="border border-brand-border rounded-2xl p-5">
+                        <h3 class="font-bold text-brand-navy text-sm uppercase tracking-wider mb-3">4 · Rotation / foam recovery bonus</h3>
+                        <p class="text-brand-slate text-sm leading-relaxed">Midsole foam needs roughly <span class="font-semibold text-brand-navy">24–48 hours</span> to decompress after a run. A single pair used daily never fully recovers; rotating <span class="font-semibold text-brand-navy">2–3+ pairs</span> earns a <span class="font-semibold text-brand-navy">+10% (×1.10)</span> lifespan bonus per pair.</p>
+                    </div>
+                </div>
+                <p class="text-brand-slate text-sm mt-6">Retirement dates project your adjusted range against your weekly mileage — the earliest date assumes the shoe wears out at the bottom of the range, the latest at the top.</p>
+            </section>
+
+            <!-- RESEARCH & SOURCES -->
+            <section class="mt-8 bg-white border border-brand-border rounded-3xl p-6 md:p-10">
+                <h2 class="text-2xl font-extrabold tracking-tight mb-2">Research &amp; sources</h2>
+                <p class="text-brand-slate mb-6">The model above is grounded in peer-reviewed footwear research:</p>
+                <div class="space-y-5">
+                    <div class="border-l-4 border-brand-orange pl-4">
+                        <p class="text-sm font-semibold text-brand-navy">Cornwall M. W. &amp; McPoil T. G. (2017) — <span class="font-normal italic">International Journal of Sports Physical Therapy</span></p>
+                        <p class="text-sm text-brand-slate mt-1 leading-relaxed">Heel midsole hardness increased ~17% by 640 km — yet runners reported no perceived drop in cushioning. Why mileage tracking beats waiting until shoes "feel dead".</p>
+                        <a href="https://pubmed.ncbi.nlm.nih.gov/28900568/" target="_blank" rel="noopener" class="text-brand-orange text-sm font-semibold hover:underline">View on PubMed &rarr;</a>
+                    </div>
+                    <div class="border-l-4 border-brand-orange pl-4">
+                        <p class="text-sm font-semibold text-brand-navy">Malisoux L. et al. (2015) — <span class="font-normal italic">Scandinavian Journal of Medicine &amp; Science in Sports</span></p>
+                        <p class="text-sm text-brand-slate mt-1 leading-relaxed">22-week study of 264 recreational runners: rotating multiple pairs of shoes was associated with a 39% lower risk of running-related injury.</p>
+                        <a href="https://pubmed.ncbi.nlm.nih.gov/24286345/" target="_blank" rel="noopener" class="text-brand-orange text-sm font-semibold hover:underline">View on PubMed &rarr;</a>
+                    </div>
+                    <div class="border-l-4 border-brand-orange pl-4">
+                        <p class="text-sm font-semibold text-brand-navy">Verdejo R. &amp; Mills N. J. (2004) — <span class="font-normal italic">Journal of Biomechanics</span></p>
+                        <p class="text-sm text-brand-slate mt-1 leading-relaxed">EVA midsole fatigue increased peak plantar pressure by 500 km, with microstructural foam cell damage appearing by 750 km.</p>
+                        <a href="https://pubmed.ncbi.nlm.nih.gov/15275845/" target="_blank" rel="noopener" class="text-brand-orange text-sm font-semibold hover:underline">View on PubMed &rarr;</a>
+                    </div>
+                </div>
+            </section>
         </div>
     </main>
 

@@ -8,7 +8,8 @@
     "sitemap": "node scripts/generate-sitemap.js",
     "test": "node --test tests/*.test.js",
     "build:nav": "node scripts/build-nav.js",
-    "build": "npm run build:nav && npm run build:css"
+    "build": "npm run build:nav && npm run build:pace-chart && npm run build:css",
+    "build:pace-chart": "node scripts/build-pace-chart.js"
   },
   "devDependencies": {
     "tailwindcss": "^3.4.19"
