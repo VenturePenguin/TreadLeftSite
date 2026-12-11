@@ -1370,9 +1370,10 @@ function calcUpdate() {
   // Prefill the price with the live deal when the user hasn't typed one —
   // makes the value answer instant instead of requiring a remembered receipt.
   const priceInput = document.getElementById('calc-price');
-  if (match && match.best_deal_gbp && !priceInput.dataset.touched) {
-    priceInput.value = Math.round(Number(match.best_deal_gbp));
-    priceInput.placeholder = 'Price paid (£) — deal: £' + Math.round(Number(match.best_deal_gbp));
+  if (!priceInput.dataset.touched) {
+    const deal = match && match.best_deal_gbp ? Math.round(Number(match.best_deal_gbp)) : null;
+    priceInput.value = deal == null ? '' : String(deal);
+    priceInput.placeholder = deal == null ? 'Price paid (£) — e.g. 160' : 'Price paid (£) — deal: £' + deal;
   }
   const price = Number(priceInput.value);
   const km = Number(document.getElementById('calc-km').value);
