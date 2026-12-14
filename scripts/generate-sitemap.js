@@ -140,9 +140,8 @@ function snapshotBody(lead) {
       </div>
       ${fs.best_roi_shoe ? `<div class="roi">🏆 Best ROI: ${esc(fs.best_roi_shoe)} at ${money(fs.best_roi_value)}/km</div>` : ''}
       <div>${shoes.map(snapshotShoeRow).join('')}</div>
-      ${lead.vip_code ? `<div class="vip"><div><div class="vip-label">1-Tap import code</div><div class="vip-code">${esc(lead.vip_code)}</div></div><button class="dl-btn" style="border:0;cursor:pointer" onclick="claimRotation('${esc(lead.vip_code)}')">Import This Rotation (1-Tap)</button></div>` : ''}
     </div>
-    <div class="cta"><p>Is this your rotation? Import these shoes into TreadLeft in 1 tap — auto-tracks mileage &amp; 48h foam recovery via Strava.</p><a href="/">Get TreadLeft</a></div>`;
+    <div class="cta"><p>Track your own shoe rotation like this — TreadLeft automatically logs mileage &amp; 48h foam recovery via Strava and Apple Health.</p><a href="/">Get TreadLeft</a></div>`;
 }
 
 function bakeSnapshotPage(lead, template) {
@@ -430,7 +429,7 @@ async function main() {
   const today = new Date().toISOString().slice(0, 10);
 
   const [leads, posts, consensus] = await Promise.all([
-    fetchJson('creator_seeding_leads?select=creator_name,creator_handle,subscriber_count,video_title,extracted_shoes,fleet_summary,rotation_confidence,snapshot_slug,vip_code,updated_at&status=neq.dismissed&snapshot_slug=not.is.null'),
+    fetchJson('creator_seeding_leads?select=creator_name,creator_handle,subscriber_count,video_title,extracted_shoes,fleet_summary,rotation_confidence,snapshot_slug,updated_at&status=neq.dismissed&snapshot_slug=not.is.null'),
     fetchJson('blog_posts?select=title,slug,excerpt,content,published_at,created_at&status=eq.published&order=published_at.desc'),
     fetchRpc('get_creator_shoe_consensus'),
   ]);

@@ -19,7 +19,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>TreadLeft – Running Shoe Tracker, Mileage & AI Coach</title>
-    <meta name="description" content="TreadLeft automatically tracks your running shoe mileage via Strava. Get AI coaching, true wear tracking, injury-risk analytics, and price-drop alerts before dead foam causes injury. Free on iOS & Android.">
+    <meta name="description" content="TreadLeft is the running shoe tracker that logs your shoe mileage automatically via Strava & Apple Health. 48h foam recovery tracking, true cost-per-km benchmarks, AI coaching and injury-risk analytics. Free on iOS & Android.">
     <meta name="keywords" content="running shoe tracker, shoe mileage app, running injury prevention, Strava shoe tracking, when to replace running shoes, running gear tracker, shoe wear tracker, AI running coach, TreadLeft">
     <meta name="author" content="TreadLeft">
     <meta name="robots" content="index, follow">
@@ -29,13 +29,13 @@
     <meta property="og:url" content="https://www.treadleft.app/">
     <meta property="og:title" content="TreadLeft – Running Shoe Tracker, Mileage & AI Coach">
     <meta property="og:description" content="Automatically track your running shoe mileage via Strava. Get AI coaching, true wear tracking, injury-risk analytics, and the best deals on replacements.">
-    <meta property="og:image" content="https://treadleft.app/favicon.png">
+    <meta property="og:image" content="https://www.treadleft.app/favicon.png">
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary">
     <meta name="twitter:title" content="TreadLeft – Running Shoe Tracker, Mileage & AI Coach">
     <meta name="twitter:description" content="Track shoe mileage automatically via Strava. Get AI coaching, true wear tracking, and injury-risk analytics. Find the best deals on replacements.">
-    <meta name="twitter:image" content="https://treadleft.app/favicon.png">
+    <meta name="twitter:image" content="https://www.treadleft.app/favicon.png">
 
     <link rel="canonical" href="https://www.treadleft.app/">
     <meta name="apple-itunes-app" content="app-id=6756678478">
@@ -136,7 +136,7 @@
         "name": "TreadLeft",
         "operatingSystem": "iOS, Android",
         "applicationCategory": "HealthApplication",
-        "description": "TreadLeft automatically tracks your running shoe mileage via Strava and Apple Health. Get AI coaching, true wear tracking, injury-risk analytics, and price-drop alerts before dead foam causes injury.",
+        "description": "TreadLeft is a running shoe tracker that automatically logs shoe mileage via Strava and Apple Health. 48-hour foam recovery tracking, cost-per-km benchmarks, AI coaching, injury-risk analytics, and price-drop alerts before dead foam causes injury.",
         "url": "https://www.treadleft.app/",
         "aggregateRating": {
             "@type": "AggregateRating",
@@ -201,44 +201,9 @@
 
     <a href="#main-content" class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-[100] focus:px-4 focus:py-2 focus:rounded-lg focus:bg-brand-navy focus:text-white focus:font-semibold">Skip to main content</a>
 
-    <!-- DESKTOP QR INSTALL MODAL -->
-    <div id="qr-modal" class="hidden fixed inset-0 z-[100] items-center justify-center bg-brand-navy/50 backdrop-blur-sm px-4">
-        <div class="bg-white rounded-3xl p-8 max-w-sm w-full shadow-2xl text-center relative">
-            <button onclick="closeQrModal()" class="absolute top-4 right-4 text-slate-400 hover:text-brand-navy transition" aria-label="Close"><i data-lucide="x" class="w-5 h-5"></i></button>
-            <h3 class="text-lg font-bold text-brand-navy mb-1">Get TreadLeft on your phone</h3>
-            <p class="text-sm text-brand-slate mb-5">Scan with your phone camera to install.</p>
-            <img id="qr-img" src="" alt="QR code to download TreadLeft" class="w-48 h-48 mx-auto rounded-xl border border-brand-border mb-5">
-            <a id="qr-continue" href="#" target="_blank" rel="noopener" class="text-sm text-brand-orange font-semibold hover:underline">Continue in browser →</a>
-        </div>
-    </div>
-    <script>
-        function openQrModal(url, label) {
-            const m = document.getElementById('qr-modal');
-            document.getElementById('qr-img').src = 'https://api.qrserver.com/v1/create-qr-code/?size=220x220&margin=10&data=' + encodeURIComponent(url);
-            const c = document.getElementById('qr-continue');
-            c.href = url;
-            c.textContent = 'Continue to ' + label + ' in browser →';
-            m.classList.remove('hidden'); m.classList.add('flex');
-            document.body.style.overflow = 'hidden';
-        }
-        function closeQrModal() {
-            const m = document.getElementById('qr-modal');
-            m.classList.add('hidden'); m.classList.remove('flex');
-            document.body.style.overflow = '';
-        }
-        document.addEventListener('click', function (e) {
-            if (window.innerWidth < 1024) return;
-            const a = e.target.closest('a[href*="apps.apple.com"], a[href*="play.google.com"]');
-            if (!a) return;
-            e.preventDefault();
-            openQrModal(a.href, a.href.includes('apple.com') ? 'the App Store' : 'Google Play');
-        });
-        document.getElementById('qr-modal').addEventListener('click', function (e) { if (e.target === this) closeQrModal(); });
-        document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeQrModal(); });
-    </script>
 
     <!-- COOKIE CONSENT BANNER -->
-    <div id="cookie-banner" class="hidden fixed bottom-0 left-0 right-0 z-[100] bg-brand-navy text-white px-6 py-4 shadow-2xl" role="dialog" aria-live="polite" aria-label="Cookie consent">
+    <div id="cookie-banner" data-nosnippet class="hidden fixed bottom-0 left-0 right-0 z-[100] bg-brand-navy text-white px-6 py-4 shadow-2xl" role="dialog" aria-live="polite" aria-label="Cookie consent">
         <div class="container mx-auto flex flex-col sm:flex-row items-center gap-4 justify-between">
             <p class="text-sm text-slate-300 max-w-2xl">
                 We use cookies for analytics to understand how visitors use TreadLeft and improve the site. See our <a href="/legal-privacy" class="underline hover:text-white">Privacy Policy</a> for details.
@@ -349,7 +314,7 @@
                 </h1>
                 
                 <p class="text-lg text-brand-slate leading-relaxed max-w-lg">
-                    TreadLeft automatically tracks your shoe mileage via Strava and Apple Health. We combine true wear tracking with an AI running coach and injury-risk analytics to protect your legs. And when your foam is finally dead, we instantly scan the market to find you the best replacement price.
+                    TreadLeft is the running shoe tracker that automatically logs your shoe mileage via Strava and Apple Health. We combine true wear tracking with an AI running coach and injury-risk analytics to protect your legs. And when your foam is finally dead, we instantly scan the market to find you the best replacement price.
                 </p>
                 
                 <!-- App Store CTA -->
@@ -417,11 +382,11 @@
                     <p class="text-sm text-slate-400 mt-1">100% Passive Sync</p>
                 </div>
                 <div class="stat-item reveal reveal-delay-3">
-                    <p class="text-3xl font-bold text-white"><span data-target="48">0</span>h</p>
+                    <p class="text-3xl font-bold text-white"><span data-target="48">48</span>h</p>
                     <p class="text-sm text-slate-400 mt-1">Foam Recovery &amp; ACWR</p>
                 </div>
                 <div class="stat-item reveal reveal-delay-4">
-                    <p class="text-3xl font-bold text-white"><span data-target="50">0</span>+</p>
+                    <p class="text-3xl font-bold text-white"><span data-target="50">50</span>+</p>
                     <p class="text-sm text-slate-400 mt-1">Live £/km Shoe Benchmarks</p>
                 </div>
             </div>
@@ -1261,6 +1226,42 @@
         })();
     </script>
     <script src="/js/nav.js" defer></script>
+    <!-- DESKTOP QR INSTALL MODAL -->
+    <div id="qr-modal" data-nosnippet class="hidden fixed inset-0 z-[100] items-center justify-center bg-brand-navy/50 backdrop-blur-sm px-4">
+        <div class="bg-white rounded-3xl p-8 max-w-sm w-full shadow-2xl text-center relative">
+            <button onclick="closeQrModal()" class="absolute top-4 right-4 text-slate-400 hover:text-brand-navy transition" aria-label="Close"><i data-lucide="x" class="w-5 h-5"></i></button>
+            <h3 class="text-lg font-bold text-brand-navy mb-1">Get TreadLeft on your phone</h3>
+            <p class="text-sm text-brand-slate mb-5">Scan with your phone camera to install.</p>
+            <img id="qr-img" src="" alt="QR code to download TreadLeft" class="w-48 h-48 mx-auto rounded-xl border border-brand-border mb-5">
+            <a id="qr-continue" href="#" target="_blank" rel="noopener" class="text-sm text-brand-orange font-semibold hover:underline">Continue in browser →</a>
+        </div>
+    </div>
+    <script>
+        function openQrModal(url, label) {
+            const m = document.getElementById('qr-modal');
+            document.getElementById('qr-img').src = 'https://api.qrserver.com/v1/create-qr-code/?size=220x220&margin=10&data=' + encodeURIComponent(url);
+            const c = document.getElementById('qr-continue');
+            c.href = url;
+            c.textContent = 'Continue to ' + label + ' in browser →';
+            m.classList.remove('hidden'); m.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+        function closeQrModal() {
+            const m = document.getElementById('qr-modal');
+            m.classList.add('hidden'); m.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+        document.addEventListener('click', function (e) {
+            if (window.innerWidth < 1024) return;
+            const a = e.target.closest('a[href*="apps.apple.com"], a[href*="play.google.com"]');
+            if (!a) return;
+            e.preventDefault();
+            openQrModal(a.href, a.href.includes('apple.com') ? 'the App Store' : 'Google Play');
+        });
+        document.getElementById('qr-modal').addEventListener('click', function (e) { if (e.target === this) closeQrModal(); });
+        document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeQrModal(); });
+    </script>
+
 </body>
 </html>
 
