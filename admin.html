@@ -4391,6 +4391,26 @@
       if (viewId === 'platform-pulse') loadTelemetry();
     }
 
+    async function rpcTelemetryOnce() {
+      const { data, error } = await getSupabase().rpc('get_platform_telemetry');
+      if (error) throw error;
+      return data;
+    }
+    // Retry once before surfacing an error: laptop sleep/backgrounding kills
+    // token-refresh timers (JWT expired) and transient network drops
+    // (TypeError: Failed to fetch), both of which self-heal on a second try.
+    async function fetchTelemetryWithRetry() {
+      try {
+        return await rpcTelemetryOnce();
+      } catch (first) {
+        if (/jwt/i.test((first && first.message) || '')) {
+          try { await getSupabase().auth.refreshSession(); } catch (_) {}
+        }
+        await new Promise(r => setTimeout(r, 1500));
+        return await rpcTelemetryOnce();
+      }
+    }
+
     /* ── PLATFORM PULSE — TELEMETRY ── */
     let _telemetryLastFetch = 0;
     const TELEMETRY_CACHE_MS = 60000;
@@ -4399,9 +4419,7 @@
       document.getElementById('pulse-loading').style.display = 'block';
       if (typeof showPulseSkeleton === 'function') showPulseSkeleton();
       try {
-        const { data, error } = await getSupabase().rpc('get_platform_telemetry');
-        if (error) throw error;
-        const t = data;
+        const t = await fetchTelemetryWithRetry();
         const fmt = n => Number(n).toLocaleString();
         const pct = (a, b) => b > 0 ? Math.round((a / b) * 100) + '%' : '—%';
 
