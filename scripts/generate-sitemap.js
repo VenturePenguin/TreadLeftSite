@@ -238,8 +238,12 @@ function blogPage(post, posts) {
     <meta property="og:title" content="${title}">
     <meta property="og:description" content="${desc}">
     <meta property="og:url" content="${url}">
-    ${img ? `<meta property="og:image" content="${esc(img)}">` : `<meta property="og:image" content="${BASE}/favicon.png">`}
-    <meta name="twitter:card" content="${img ? 'summary_large_image' : 'summary'}">
+    <meta property="og:image" content="${img ? esc(img) : `${BASE}/og-image.jpg`}">
+    ${img ? '' : `<meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="TreadLeft running shoe tracker — Stop running on dead shoes. Track mileage, foam recovery and cost per km.">
+    <meta name="twitter:image" content="${BASE}/og-image.jpg">`}
+    <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="${title}">
     <meta name="twitter:description" content="${desc}">
     ${HEAD_COMMON}
