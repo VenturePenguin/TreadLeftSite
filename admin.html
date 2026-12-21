@@ -7886,8 +7886,11 @@
       // Prefer server-computed daily counts (accurate for day 1); fall back to diffing cumulative lines
       const newUsers = daily.map((d, i) => d.new_users != null ? d.new_users : (i === 0 ? 0 : Math.max(0, users[i] - users[i - 1])));
       const newLockers = daily.map((d, i) => d.new_lockers != null ? d.new_lockers : (i === 0 ? 0 : Math.max(0, lockers[i] - lockers[i - 1])));
-      const userDelta = users[users.length - 1] - users[0];
-      const lockerDelta = lockers[lockers.length - 1] - lockers[0];
+      // With server-computed daily counts the true window delta is their sum (endpoint diff drops day-1 additions); fall back to diffing for the legacy shape
+      const hasDailyCounts = daily[0].new_users != null;
+      const sum = arr => arr.reduce((a, b) => a + b, 0);
+      const userDelta = hasDailyCounts ? sum(newUsers) : users[users.length - 1] - users[0];
+      const lockerDelta = hasDailyCounts ? sum(newLockers) : lockers[lockers.length - 1] - lockers[0];
       const fmtDelta = n => (n >= 0 ? '+' : '') + n;
       const ctx = document.getElementById('chart-user-growth');
       if (!ctx) return;
