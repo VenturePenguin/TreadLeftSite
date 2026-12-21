@@ -21,6 +21,9 @@ jobs:
       - name: Regenerate sitemap + static blog pages
         run: npm run sitemap
 
+      - name: Re-inject shared navigation into generated pages
+        run: npm run build:nav
+
       - name: Commit changes if dirty
         run: |
           if [[ -n "$(git status --porcelain)" ]]; then
