@@ -4542,7 +4542,7 @@
         list.innerHTML =
           '<div style="font-size:12px;color:var(--text-muted);margin-bottom:6px;">' + data.length + ' user' + (data.length === 1 ? '' : 's') + ' with no sync source (most recent first) — click to look up:</div>' +
           data.map(u =>
-            '<div onclick="document.getElementById(\'support-search-input\').value=' + JSON.stringify(u.email || '') + ';lookupUser()"' +
+            '<div data-email="' + escapeHtml(u.email || '') + '" onclick="document.getElementById(\'support-search-input\').value=this.dataset.email;lookupUser()"' +
             ' style="display:flex;justify-content:space-between;align-items:center;padding:8px 12px;border:1px solid var(--border);border-radius:8px;margin-bottom:6px;cursor:pointer;font-size:13px;background:var(--bg-surface);"' +
             ' onmouseover="this.style.borderColor=\'#6366f1\'" onmouseout="this.style.borderColor=\'var(--border)\'">' +
             '<span style="font-weight:500;color:var(--text-primary);">' + escapeHtml(u.email || '(no email)') + '</span>' +
