@@ -314,7 +314,10 @@
     .sync-legend-item { display: flex; align-items: center; gap: 8px; font-size: 12px; }
     .sync-dot { width: 8px; height: 8px; border-radius: 50%; }
     .sync-legend-count { font-weight: 700; color: var(--text-primary); }
-    .sync-legend-pct { color: var(--text-muted); margin-left: auto; }
+    .sync-legend-pct { color: var(--text-muted); margin-left: 2px; }
+    .sync-legend-item--link { cursor: pointer; border-radius: 6px; padding: 2px 4px; margin: -2px -4px; }
+    .sync-legend-item--link:hover { background: var(--bg-hover, rgba(99,102,241,.08)); }
+    .sync-legend-item--link:hover span:nth-child(2) { text-decoration: underline; }
 
     /* ── Header health pill ──────────────────────────────────── */
     .health-pill {
@@ -3036,9 +3039,12 @@
         <div class="view-header">
           <h2><i data-lucide="activity"></i> Dashboard</h2>
           <div style="display:flex;align-items:center;gap:10px;margin-left:auto">
-            <div id="pulse-health-pill" class="health-pill" onclick="navigate('system-health')" style="display:none">
-              <span class="health-dot"></span>
-              <span id="pulse-health-text">Operational</span>
+            <div id="pulse-health-wrap" style="position:relative">
+              <div id="pulse-health-pill" class="health-pill" onclick="handleHealthPillClick(event)" style="display:none">
+                <span class="health-dot"></span>
+                <span id="pulse-health-text">Operational</span>
+              </div>
+              <div id="pulse-attention-popover" style="display:none;position:absolute;top:calc(100% + 8px);right:0;z-index:60;min-width:260px;background:var(--bg-surface);border:1px solid var(--border);border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.14);padding:6px;"></div>
             </div>
             <span id="pulse-last-updated" style="font-size:12px;color:var(--text-muted)"></span>
             <label class="auto-refresh-toggle" title="Auto-refresh every 60 seconds">
@@ -3053,24 +3059,25 @@
         <!-- ── AUDIENCE & GROWTH ──────────────────────────────────────────── -->
         <div class="pulse-section-label">Audience &amp; Growth</div>
         <div class="pulse-grid" style="margin-bottom:24px">
-          <div class="pulse-card clickable" style="--accent:#10b981" onclick="navigate('user-cohorts')">
+          <div class="pulse-card clickable" style="--accent:#6366f1" onclick="navigate('user-cohorts')">
             <div class="pulse-value" id="pulse-total-users">—</div>
             <div class="pulse-label">Total Users</div>
             <div class="pulse-sub">All-time accounts</div>
             <div class="pulse-delta" id="pulse-users-delta"></div>
             <svg class="pulse-sparkline" id="sparkline-users" viewBox="0 0 100 28" preserveAspectRatio="none"></svg>
           </div>
-          <div class="pulse-card clickable" style="--accent:#6366f1" onclick="navigate('user-cohorts')">
+          <div class="pulse-card clickable" style="--accent:#6366f1" onclick="navigate('user-support')">
             <div class="pulse-value" id="pulse-active-lockers">—</div>
             <div class="pulse-label">Active Lockers</div>
-            <div class="pulse-sub">Users with ≥1 active shoe</div>
+            <div class="pulse-sub" id="pulse-lockers-sub">Users with ≥1 active shoe</div>
             <div class="pulse-delta" id="pulse-lockers-delta"></div>
             <svg class="pulse-sparkline" id="sparkline-lockers" viewBox="0 0 100 28" preserveAspectRatio="none"></svg>
           </div>
-          <div class="pulse-card clickable" style="--accent:#10b981" onclick="navigate('user-cohorts')">
+          <div class="pulse-card clickable" style="--accent:#6366f1" onclick="navigate('user-cohorts')">
             <div class="pulse-value" id="pulse-dau">—</div>
             <div class="pulse-label">Daily Active Users</div>
-            <div class="pulse-sub">Users who synced today</div>
+            <div class="pulse-sub" id="pulse-dau-sub">Users who synced today</div>
+            <div class="pulse-delta" id="pulse-dau-delta"></div>
             <svg class="pulse-sparkline" id="sparkline-dau" viewBox="0 0 100 28" preserveAspectRatio="none"></svg>
           </div>
         </div>
@@ -3078,20 +3085,20 @@
         <!-- ── SYSTEM THROUGHPUT ──────────────────────────────────────────── -->
         <div class="pulse-section-label">System Throughput</div>
         <div class="pulse-grid" style="margin-bottom:24px">
-          <div class="pulse-card clickable" style="--accent:#f97316" onclick="navigate('lifespan-insights')">
+          <div class="pulse-card clickable" style="--accent:#6366f1" onclick="navigate('lifespan-insights')">
             <div class="pulse-value" id="pulse-retired-24h">—</div>
             <div class="pulse-label">Data Engine Feed</div>
-            <div class="pulse-sub">Shoes retired last 24h</div>
+            <div class="pulse-sub" id="pulse-retired-sub">Shoes retired last 24h</div>
           </div>
-          <div class="pulse-card clickable" style="--accent:#f59e0b" onclick="navigate('system-health')">
+          <div class="pulse-card clickable" style="--accent:#6366f1" onclick="navigate('system-health')">
             <div class="pulse-value" id="pulse-activities-24h">—</div>
-            <div class="pulse-label">Syncs Today</div>
-            <div class="pulse-sub">Activities logged last 24h</div>
+            <div class="pulse-label">Syncs (24h)</div>
+            <div class="pulse-sub" id="pulse-syncs-sub">Activities logged last 24h</div>
           </div>
-          <div class="pulse-card clickable" style="--accent:#22c55e" onclick="navigate('system-health')">
-            <div class="pulse-value" id="pulse-healthkit-users">—</div>
-            <div class="pulse-label">Apple Health Users</div>
-            <div class="pulse-sub" id="pulse-healthkit-pct">— % of accounts</div>
+          <div class="pulse-card clickable" id="pulse-sync-rate-card" style="--accent:#6366f1" onclick="navigate('system-health')">
+            <div class="pulse-value" id="pulse-sync-rate">—</div>
+            <div class="pulse-label">Sync Success Rate (24h)</div>
+            <div class="pulse-sub" id="pulse-sync-rate-sub">— ok • — failed</div>
           </div>
           <div class="pulse-card clickable" style="--accent:#a78bfa;display:none" onclick="navigate('system-health')">
             <div class="pulse-value" id="pulse-healthkit-acts-24h">—</div>
@@ -3119,25 +3126,25 @@
               <span class="sync-dot" style="background:#f97316"></span>
               <span style="color:var(--text-secondary)">Strava</span>
               <span class="sync-legend-count" id="breakdown-strava">—</span>
-              <span class="sync-legend-pct" id="breakdown-pct-strava">0%</span>
+              <span class="sync-legend-pct" id="breakdown-pct-strava">(0%)</span>
             </div>
             <div class="sync-legend-item">
               <span class="sync-dot" style="background:#22c55e"></span>
               <span style="color:var(--text-secondary)">Apple Health</span>
               <span class="sync-legend-count" id="breakdown-healthkit">—</span>
-              <span class="sync-legend-pct" id="breakdown-pct-healthkit">0%</span>
+              <span class="sync-legend-pct" id="breakdown-pct-healthkit">(0%)</span>
             </div>
             <div class="sync-legend-item">
               <span class="sync-dot" style="background:#6366f1"></span>
               <span style="color:var(--text-secondary)">Manual</span>
               <span class="sync-legend-count" id="breakdown-manual">—</span>
-              <span class="sync-legend-pct" id="breakdown-pct-manual">0%</span>
+              <span class="sync-legend-pct" id="breakdown-pct-manual">(0%)</span>
             </div>
-            <div class="sync-legend-item">
+            <div class="sync-legend-item sync-legend-item--link" id="legend-item-none" onclick="openNoSyncUserLookup()" title="View users with no sync source in User Lookup">
               <span class="sync-dot" style="background:#cbd5e1"></span>
               <span style="color:var(--text-secondary)">Not connected</span>
               <span class="sync-legend-count" id="breakdown-none">—</span>
-              <span class="sync-legend-pct" id="breakdown-pct-none">0%</span>
+              <span class="sync-legend-pct" id="breakdown-pct-none">(0%)</span>
             </div>
           </div>
         </div>
@@ -3145,17 +3152,17 @@
         <!-- Engagement & Activity Quality -->
         <div class="pulse-section-label">Engagement &amp; Activity Quality</div>
         <div class="pulse-grid" style="margin-bottom:24px">
-          <div class="pulse-card clickable" style="--accent:#14b8a6" onclick="navigate('user-cohorts')">
+          <div class="pulse-card clickable" style="--accent:#6366f1" onclick="navigate('user-cohorts')">
             <div class="pulse-value" id="pulse-retention-7d">—%</div>
             <div class="pulse-label">7-Day Retention</div>
             <div class="pulse-sub">New users who synced again</div>
           </div>
-          <div class="pulse-card clickable" style="--accent:#7c3aed" onclick="navigate('duplicate-resolver')">
+          <div class="pulse-card clickable" id="pulse-duplicates-card" style="--accent:#6366f1" onclick="navigate('duplicate-resolver')">
             <div class="pulse-value" id="pulse-duplicates">—</div>
             <div class="pulse-label">Duplicates</div>
             <div class="pulse-sub">Suspected duplicate shoe models</div>
           </div>
-          <div class="pulse-card clickable" style="--accent:#3b82f6" onclick="navigate('lifespan-insights')">
+          <div class="pulse-card clickable" style="--accent:#6366f1" onclick="navigate('lifespan-insights')">
             <div class="pulse-value" id="pulse-km-7d">—</div>
             <div class="pulse-label">KM Tracked (7d)</div>
             <div class="pulse-sub">Total distance logged</div>
@@ -3916,6 +3923,15 @@
           </button>
         </div>
 
+        <!-- Sync-source filter chip + list (populated by dashboard click-throughs) -->
+        <div id="support-filter-bar" style="display:none;margin:12px 0;">
+          <span id="support-filter-chip" style="display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:600;padding:4px 12px;border-radius:999px;background:rgba(99,102,241,.1);border:1px solid rgba(99,102,241,.35);color:#6366f1;">
+            <span id="support-filter-label">No sync source connected</span>
+            <span onclick="clearUserLookupFilter()" style="cursor:pointer;font-weight:700;padding:0 2px;" title="Clear filter">&times;</span>
+          </span>
+        </div>
+        <div id="support-filter-list" style="display:none;margin-bottom:16px;"></div>
+
         <!-- Results (hidden until search) -->
         <div id="support-results" class="support-results">
 
@@ -4411,6 +4427,132 @@
       }
     }
 
+    /* ── ATTENTION PILL — triggers, popover, and helpers ── */
+    function attentionTriggers() {
+      const tr = [];
+      const st = window._syncTotals24h;
+      if (st && st.failed > 0) tr.push({ label: st.failed + ' failed sync' + (st.failed === 1 ? '' : 's') + ' in last 24h', view: 'system-health', icon: 'alert-triangle' });
+      const badge = document.getElementById('sidebar-error-count');
+      const errCount = badge && badge.style.display !== 'none' ? Number(badge.textContent || 0) : 0;
+      if (errCount > 0) tr.push({ label: errCount + ' webhook error' + (errCount === 1 ? '' : 's') + ' in recent system log', view: 'system-health', icon: 'activity' });
+      if (window._dupCount > 0) tr.push({ label: window._dupCount + ' suspected duplicate shoe model' + (window._dupCount === 1 ? '' : 's'), view: 'duplicate-resolver', icon: 'copy' });
+      if (window._pendingDiscoveryCount > 0) tr.push({ label: window._pendingDiscoveryCount + ' pending shoe discover' + (window._pendingDiscoveryCount === 1 ? 'y' : 'ies'), view: 'discovery-queue', icon: 'sparkles' });
+      if (window._aiErrors24h > 0) tr.push({ label: window._aiErrors24h + ' AI insight error' + (window._aiErrors24h === 1 ? '' : 's') + ' (24h)', view: 'system-health', icon: 'cpu' });
+      return tr;
+    }
+
+    function updateHealthPill() {
+      const pill = document.getElementById('pulse-health-pill');
+      const text = document.getElementById('pulse-health-text');
+      if (!pill || !text) return;
+      pill.style.display = 'inline-flex';
+      const triggers = attentionTriggers();
+      if (triggers.length === 0) {
+        pill.className = 'health-pill';
+        text.textContent = 'All systems operational';
+      } else {
+        pill.className = 'health-pill warning';
+        text.textContent = triggers.length + ' item' + (triggers.length === 1 ? ' needs' : 's need') + ' attention';
+      }
+    }
+
+    function handleHealthPillClick(event) {
+      const triggers = attentionTriggers();
+      if (triggers.length === 0) { navigate('system-health'); return; }
+      event.stopPropagation();
+      const pop = document.getElementById('pulse-attention-popover');
+      if (!pop) return;
+      if (pop.style.display === 'block') { pop.style.display = 'none'; return; }
+      pop.innerHTML = triggers.map(t =>
+        '<div onclick="navigate(\'' + t.view + '\');document.getElementById(\'pulse-attention-popover\').style.display=\'none\'"' +
+        ' style="display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:8px;cursor:pointer;font-size:13px;color:var(--text-primary);"' +
+        ' onmouseover="this.style.background=\'rgba(99,102,241,.08)\'" onmouseout="this.style.background=\'\'">' +
+        '<span style="color:#f59e0b;flex:none;width:16px;"><i data-lucide="' + t.icon + '"></i></span>' +
+        '<span style="flex:1;">' + t.label + '</span>' +
+        '<span style="color:var(--text-muted);">›</span></div>'
+      ).join('');
+      pop.style.display = 'block';
+      if (typeof lucide !== 'undefined') lucide.createIcons();
+    }
+
+    document.addEventListener('click', (e) => {
+      const pop = document.getElementById('pulse-attention-popover');
+      const wrap = document.getElementById('pulse-health-wrap');
+      if (pop && pop.style.display === 'block' && wrap && !wrap.contains(e.target)) pop.style.display = 'none';
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        const pop = document.getElementById('pulse-attention-popover');
+        if (pop) pop.style.display = 'none';
+      }
+    });
+
+    /* ── DAU baseline context — needs both telemetry lockers and the growth series ── */
+    function updateDauContext() {
+      const series = window._growthDauSeries;
+      if (!series || series.length < 2) return;
+      const todayDau = series[series.length - 1];
+      const prior = series.slice(-8, -1);
+      const avg = prior.length ? prior.reduce((a, b) => a + b, 0) / prior.length : 0;
+      const lockers = window._totalActiveLockers || 0;
+      const sub = document.getElementById('pulse-dau-sub');
+      if (sub && lockers > 0) sub.textContent = 'Users who synced today • ' + Math.round((todayDau / lockers) * 100) + '% of lockers';
+      const delta = document.getElementById('pulse-dau-delta');
+      if (delta) {
+        const diff = Math.round(todayDau - avg);
+        delta.textContent = avg > 0 ? (diff >= 0 ? '+' : '') + diff + ' vs 7d avg (' + (Math.round(avg * 10) / 10) + '/day)' : '';
+        delta.style.color = diff < 0 ? '#ef4444' : '';
+      }
+    }
+
+    /* ── USER LOOKUP — sync-source filter click-through ── */
+    let userLookupFilter = null;
+    function openNoSyncUserLookup() {
+      userLookupFilter = 'no-sync';
+      navigate('user-support');
+      renderUserLookupFilter();
+    }
+    function clearUserLookupFilter() {
+      userLookupFilter = null;
+      document.getElementById('support-filter-bar').style.display = 'none';
+      const list = document.getElementById('support-filter-list');
+      list.style.display = 'none';
+      list.innerHTML = '';
+    }
+    async function renderUserLookupFilter() {
+      if (userLookupFilter !== 'no-sync') return;
+      const bar = document.getElementById('support-filter-bar');
+      const list = document.getElementById('support-filter-list');
+      bar.style.display = 'block';
+      list.style.display = 'block';
+      list.innerHTML = '<div class="loading"><div class="spinner"></div></div>';
+      try {
+        const { data, error } = await getSupabase()
+          .from('users')
+          .select('id, email, created_at')
+          .is('sync_source', null)
+          .is('strava_tokens', null)
+          .order('created_at', { ascending: false })
+          .limit(50);
+        if (error) throw error;
+        if (!data || data.length === 0) {
+          list.innerHTML = '<div style="padding:16px;text-align:center;color:var(--text-muted);font-size:13px;">No users without a sync source — everyone is connected.</div>';
+          return;
+        }
+        list.innerHTML =
+          '<div style="font-size:12px;color:var(--text-muted);margin-bottom:6px;">' + data.length + ' user' + (data.length === 1 ? '' : 's') + ' with no sync source (most recent first) — click to look up:</div>' +
+          data.map(u =>
+            '<div onclick="document.getElementById(\'support-search-input\').value=' + JSON.stringify(u.email || '') + ';lookupUser()"' +
+            ' style="display:flex;justify-content:space-between;align-items:center;padding:8px 12px;border:1px solid var(--border);border-radius:8px;margin-bottom:6px;cursor:pointer;font-size:13px;background:var(--bg-surface);"' +
+            ' onmouseover="this.style.borderColor=\'#6366f1\'" onmouseout="this.style.borderColor=\'var(--border)\'">' +
+            '<span style="font-weight:500;color:var(--text-primary);">' + escapeHtml(u.email || '(no email)') + '</span>' +
+            '<span style="color:var(--text-muted);font-size:11px;">joined ' + new Date(u.created_at).toLocaleDateString() + '</span></div>'
+          ).join('');
+      } catch (e) {
+        list.innerHTML = '<div style="padding:12px;color:#ef4444;font-size:13px;">Failed to load users: ' + escapeHtml(e.message) + '</div>';
+      }
+    }
+
     /* ── PLATFORM PULSE — TELEMETRY ── */
     let _telemetryLastFetch = 0;
     const TELEMETRY_CACHE_MS = 60000;
@@ -4427,20 +4569,82 @@
         document.getElementById('pulse-total-users').textContent    = fmt(t.total_users);
         document.getElementById('pulse-active-lockers').textContent = fmt(t.total_active_lockers);
         document.getElementById('pulse-dau').textContent            = fmt(t.dau || 0);
-        document.getElementById('pulse-retired-24h').textContent    = fmt(t.shoes_retired_24h);
+        // Data Engine Feed: prefer the 30d window + all-time count once the
+        // overview-polish migration is applied; fall back to the 24h shape.
+        const retiredEl = document.getElementById('pulse-retired-24h');
+        const retiredSub = document.getElementById('pulse-retired-sub');
+        if (t.shoes_retired_30d != null) {
+          retiredEl.textContent = fmt(t.shoes_retired_30d);
+          retiredSub.textContent = 'Shoes retired (30d)' + (t.shoes_retired_total != null ? ' • ' + fmt(t.shoes_retired_total) + ' all-time' : '');
+        } else {
+          retiredEl.textContent = fmt(t.shoes_retired_24h);
+          retiredSub.textContent = 'Shoes retired last 24h';
+        }
         document.getElementById('pulse-activities-24h').textContent = fmt(t.total_activities_24h);
+        const syncsSub = document.getElementById('pulse-syncs-sub');
+        if (syncsSub) {
+          syncsSub.textContent = 'Activities logged last 24h'
+            + (t.total_activities_7d != null ? ' • vs ' + Math.round(t.total_activities_7d / 7) + '/day 7d avg' : '');
+        }
 
         const u24 = t.users_24h || 0;
         const l24 = t.lockers_24h || 0;
         document.getElementById('pulse-users-delta').textContent   = u24 > 0 ? `+${fmt(u24)} in last 24h` : '';
         document.getElementById('pulse-lockers-delta').textContent = l24 > 0 ? `+${fmt(l24)} in last 24h` : '';
+        window._totalActiveLockers = t.total_active_lockers || 0;
+        window._aiErrors24h = t.ai_errors_24h || 0;
+        const lockersSub = document.getElementById('pulse-lockers-sub');
+        if (lockersSub) lockersSub.textContent = 'Users with ≥1 active shoe • ' + pct(t.total_active_lockers, t.total_users) + ' of users';
+        if (typeof updateDauContext === 'function') updateDauContext();
+
+        // Sync Success Rate (24h) — totals are shape-independent, so this works
+        // against both the legacy hour-of-day rows and the rolling bucket_hour rows.
+        (async () => {
+          try {
+            const { data: hourly } = await getSupabase().rpc('get_hourly_sync_health');
+            if (!hourly) return;
+            const ok = hourly.reduce((s, h) => s + (h.success || 0), 0);
+            const fail = hourly.reduce((s, h) => s + (h.failed || 0), 0);
+            window._syncTotals24h = { success: ok, failed: fail };
+            const total = ok + fail;
+            const rateEl = document.getElementById('pulse-sync-rate');
+            const subEl = document.getElementById('pulse-sync-rate-sub');
+            const card = document.getElementById('pulse-sync-rate-card');
+            if (!rateEl) return;
+            if (total === 0) {
+              rateEl.textContent = '—';
+              subEl.textContent = 'No syncs in last 24h';
+              card.style.setProperty('--accent', '#6366f1');
+            } else {
+              const rate = Math.round((ok / total) * 100);
+              rateEl.textContent = rate + '%';
+              subEl.innerHTML = fmt(ok) + ' ok • <span style="' + (fail > 0 ? 'color:#ef4444;font-weight:700;' : '') + '">' + fmt(fail) + ' failed</span>';
+              card.style.setProperty('--accent', (fail > 0 || rate < 95) ? '#f59e0b' : '#6366f1');
+            }
+            updateHealthPill();
+          } catch (e) { /* non-fatal: card keeps placeholders */ }
+        })();
+
+        // Pending discovery count for the attention pill (lightweight reuse of the queue endpoint)
+        (async () => {
+          try {
+            const response = await fetch(`${SUPABASE_URL}/functions/v1/manage-shoe-discoveries`, {
+              method: 'POST',
+              headers: await adminHeaders(),
+              body: JSON.stringify({ action: 'list_pending' })
+            });
+            const result = await response.json();
+            if (result && result.success) {
+              window._pendingDiscoveryCount = (result.discoveries || []).length;
+              updateHealthPill();
+            }
+          } catch (e) { /* non-fatal */ }
+        })();
 
         document.getElementById('pulse-high-intent').textContent   = fmt(t.high_intent_shoes || 0);
         document.getElementById('pulse-avg-shoes').textContent     = t.avg_shoes_per_locker != null ? Number(t.avg_shoes_per_locker).toFixed(1) : '—';
         document.getElementById('pulse-affiliate-24h').textContent = fmt(t.affiliate_clicks_24h || 0);
 
-        document.getElementById('pulse-healthkit-users').textContent    = fmt(t.healthkit_connected || 0);
-        document.getElementById('pulse-healthkit-pct').textContent      = pct(t.healthkit_connected || 0, t.total_users) + ' of accounts';
         document.getElementById('pulse-healthkit-acts-24h').textContent  = fmt(t.healthkit_activities_24h || 0);
         document.getElementById('pulse-healthkit-acts-total').textContent = fmt(t.healthkit_activities_total || 0) + ' total HealthKit activities';
 
@@ -4459,27 +4663,12 @@
         breakdownParts.forEach(part => {
           const pct = breakdownTotal > 0 ? Math.round((part.value / breakdownTotal) * 100) : 0;
           document.getElementById('breakdown-' + part.key).textContent = fmt(part.value);
-          document.getElementById('breakdown-pct-' + part.key).textContent = pct + '%';
+          document.getElementById('breakdown-pct-' + part.key).textContent = '(' + pct + '%)';
           document.getElementById('breakdown-bar-' + part.key).style.width = pct + '%';
         });
 
-        // Header health pill & last updated
-        const errorCount = Number(document.getElementById('sidebar-error-count')?.textContent || 0);
-        const healthPill = document.getElementById('pulse-health-pill');
-        const healthText = document.getElementById('pulse-health-text');
-        if (healthPill && healthText) {
-          healthPill.style.display = 'inline-flex';
-          if (errorCount > 0) {
-            healthPill.className = 'health-pill error';
-            healthText.textContent = `${errorCount} system issue${errorCount === 1 ? '' : 's'}`;
-          } else if (t.ai_errors_24h > 0 || t.healthkit_activities_24h === 0) {
-            healthPill.className = 'health-pill warning';
-            healthText.textContent = 'Needs attention';
-          } else {
-            healthPill.className = 'health-pill';
-            healthText.textContent = 'All systems operational';
-          }
-        }
+        // Header health pill — trigger-aware, see updateHealthPill()
+        updateHealthPill();
         document.getElementById('pulse-last-updated').textContent =
           'Updated ' + new Date().toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit' });
 
@@ -4510,7 +4699,11 @@
             if (error) throw error;
             const dupGroups = filterIgnoredGroups(groupDuplicates(shoes || []));
             const dupCount = dupGroups.length;
+            window._dupCount = dupCount;
             document.getElementById('pulse-duplicates').textContent = fmt(dupCount);
+            const dupCard = document.getElementById('pulse-duplicates-card');
+            if (dupCard) dupCard.style.setProperty('--accent', dupCount > 0 ? '#f59e0b' : '#6366f1');
+            updateHealthPill();
           } catch (err) {
             console.error('Dup count load error:', err);
             document.getElementById('pulse-duplicates').textContent = '—';
@@ -7685,7 +7878,7 @@
     /* ═══════════════════════════════════════════════════
        SPARKLINES — inline SVG in pulse cards
     ═══════════════════════════════════════════════════ */
-    function renderSparkline(svgId, values, color) {
+    function renderSparkline(svgId, values, color, opts) {
       const svg = document.getElementById(svgId);
       if (!svg || !values || values.length < 2) { if (svg) svg.style.display = 'none'; return; }
       svg.style.display = 'block';
@@ -7697,9 +7890,19 @@
         const y = h - pad - ((v - min) / range) * (h - pad * 2);
         return `${x},${y}`;
       });
-      svg.innerHTML =
-        `<polyline points="${pts.join(' ')}" fill="none" stroke="${color}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>` +
+      const partial = !!(opts && opts.partialLast);
+      const solidPts = partial ? pts.slice(0, -1) : pts;
+      let inner =
+        `<polyline points="${solidPts.join(' ')}" fill="none" stroke="${color}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>` +
         `<polyline points="0,${h} ${pts.join(' ')} ${w},${h}" fill="${color}" fill-opacity="0.08" stroke="none"/>`;
+      if (partial && pts.length >= 2) {
+        const [x1, y1] = pts[pts.length - 2].split(',');
+        const [x2, y2] = pts[pts.length - 1].split(',');
+        inner +=
+          `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${color}" stroke-width="1.5" stroke-dasharray="3,3" stroke-linecap="round"><title>Today, in progress</title></line>` +
+          `<circle cx="${x2}" cy="${y2}" r="2.4" fill="var(--bg-surface, #fff)" stroke="${color}" stroke-width="1.5"><title>Today, in progress</title></circle>`;
+      }
+      svg.innerHTML = inner;
     }
 
     /* ═══════════════════════════════════════════════════
@@ -8170,7 +8373,9 @@
         ]);
         // Growth
         if (renderChartOrState(growthRes, 'chart-user-growth', renderGrowthChart)) {
-          renderSparkline('sparkline-dau', growthRes.data.map(d => d.dau || 0), '#10b981');
+          window._growthDauSeries = growthRes.data.map(d => d.dau || 0);
+          renderSparkline('sparkline-dau', window._growthDauSeries, '#6366f1', { partialLast: true });
+          if (typeof updateDauContext === 'function') updateDauContext();
         }
         // Retention
         renderChartOrState(retentionRes, 'chart-retention-trend', renderRetentionChart);
