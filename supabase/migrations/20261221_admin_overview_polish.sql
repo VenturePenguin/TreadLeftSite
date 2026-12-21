@@ -240,8 +240,12 @@ GRANT  EXECUTE ON FUNCTION public.get_platform_telemetry() TO authenticated, ser
 -- ── Fix: 'skipped' webhooks are not failed syncs ────────────────────────
 --  The #18 version counted every non-'ok' status as failed. Skipped events
 --  (e.g. non-run or duplicate webhook aspects) are routine, so only genuine
---  'error' rows count as failed. Signature unchanged -> CREATE OR REPLACE.
-CREATE OR REPLACE FUNCTION public.get_hourly_sync_health()
+--  'error' rows count as failed. DROP first: migrations are applied by hand,
+--  so the legacy integer-hour shape may still be present, and CREATE OR
+--  REPLACE cannot change a function's return type.
+DROP FUNCTION IF EXISTS public.get_hourly_sync_health();
+
+CREATE FUNCTION public.get_hourly_sync_health()
 RETURNS TABLE (
   bucket_hour timestamptz,
   success bigint,
