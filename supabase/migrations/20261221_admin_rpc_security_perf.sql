@@ -299,9 +299,9 @@ BEGIN
          FROM user_activities
         WHERE created_at >= NOW() - INTERVAL '24 hours'),
 
-    -- Rolling 7-day signup cohort: users who signed up 7-14 days ago,
-    -- retained = share with activity on days 1-7 after signup
-    -- (day-0 onboarding runs excluded).
+    -- Rolling 7-day signup cohort on calendar dates [today-13, today-7],
+    -- matching the final day of get_daily_retention; retained = share with
+    -- activity on days 1-7 after signup (day-0 onboarding excluded).
     'retention_7d',
       (SELECT COALESCE(
         ROUND(
@@ -319,8 +319,8 @@ BEGIN
         0
       )
        FROM users u
-       WHERE u.created_at >= NOW() - INTERVAL '14 days'
-         AND u.created_at <  NOW() - INTERVAL '7 days'),
+       WHERE u.created_at >= (CURRENT_DATE - 13)::timestamptz
+         AND u.created_at <  (CURRENT_DATE - 6)::timestamptz),
 
     -- ── Activity & Data Quality ───────────────────────────────────────
     'orphan_activities',
