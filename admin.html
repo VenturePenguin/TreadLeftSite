@@ -8158,11 +8158,28 @@
       const tickColor = isDark ? '#8b949e' : '#64748b';
       Chart.defaults.color = tickColor;
       Chart.defaults.borderColor = gridColor;
-      Chart.defaults.scale.grid = { color: gridColor };
-      // Re-render charts if they exist
-      if (chartUserGrowth)  { chartUserGrowth.options.scales.x.grid = { color: gridColor }; chartUserGrowth.options.scales.y.grid = { color: gridColor }; chartUserGrowth.update('none'); }
-      if (chartRetention)   { chartRetention.options.scales.x.grid = { color: gridColor }; chartRetention.options.scales.y.grid = { color: gridColor }; chartRetention.update('none'); }
-      if (chartSyncHealth)  { chartSyncHealth.options.scales.x.grid = { color: gridColor }; chartSyncHealth.options.scales.y.grid = { color: gridColor }; chartSyncHealth.update('none'); }
+      // Mutate the color key only — replacing Chart.defaults.scale.grid wholesale
+      // strips sibling grid defaults and leaves subsequently created bar charts
+      // with NaN bar heights (invisible bars).
+      if (Chart.defaults.scale && Chart.defaults.scale.grid) {
+        Chart.defaults.scale.grid.color = gridColor;
+      }
+      // Re-render charts if they exist (mutate grid color in place, same reason)
+      const recolor = (chart) => {
+        if (!chart || !chart.options.scales) return;
+        ['x', 'y'].forEach(key => {
+          const scale = chart.options.scales[key];
+          if (!scale) return;
+          // Never re-assign an existing grid object (it may be Chart.js's
+          // resolved options proxy); only create when absent, then mutate.
+          if (!scale.grid) scale.grid = {};
+          scale.grid.color = gridColor;
+        });
+        chart.update('none');
+      };
+      recolor(chartUserGrowth);
+      recolor(chartRetention);
+      recolor(chartSyncHealth);
     }
 
     // Hook into theme toggle
