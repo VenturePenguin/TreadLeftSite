@@ -58,10 +58,13 @@ BEGIN
     WHERE created_at < (CURRENT_DATE - (days - 1))::timestamptz
   ),
   gear_first AS (
+    -- First-ever gear date anchors the locker's true start; requiring at least one
+    -- active item keeps retired users out. Filtering to active-only rows here would
+    -- re-date replacement shoes and count existing lockers as new.
     SELECT g.user_id, MIN(g.created_at)::date AS first_day
     FROM public.user_gear_items g
-    WHERE g.is_active = true
     GROUP BY g.user_id
+    HAVING bool_or(g.is_active)
   ),
   gear_daily AS (
     SELECT first_day AS d, COUNT(*) AS c
