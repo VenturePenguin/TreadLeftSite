@@ -671,6 +671,21 @@
       .sidebar { display: none; z-index: 99; width: 220px; }
       .sidebar.open { display: flex; }
       .main-content { left: 0; padding: 16px; }
+      /* Topbar: keep everything on one line and on-screen */
+      .topbar { padding: 0 12px; }
+      .topbar-brand { white-space: nowrap; font-size: 15px; }
+      .topbar-brand span { display: none; }
+      .topbar-breadcrumb { display: none !important; }
+      .cmdk-hint { display: none; }
+      .logout-btn { padding: 6px 10px; font-size: 12px; }
+      /* View headers wrap instead of pushing actions off-screen */
+      .view-header { flex-wrap: wrap; gap: 8px; row-gap: 10px; }
+      /* Activation funnel stacks vertically */
+      .funnel .funnel-steps { flex-direction: column; gap: 8px; }
+      .funnel .funnel-conv { flex-direction: row; padding: 2px 0; gap: 8px; justify-content: flex-start; }
+      .funnel .funnel-arrow-icon { transform: rotate(90deg); margin-bottom: 0; }
+      /* Modal forms go single-column */
+      .deal-modal .deal-form-grid { grid-template-columns: 1fr; }
     }
 
     /* ── Batch toolbar for Discoveries ────────────────── */
@@ -2883,7 +2898,7 @@
 
         <!-- Product Intelligence -->
         <div class="pulse-section-label" style="margin-top:24px">Product Intelligence</div>
-        <div class="pulse-grid" style="grid-template-columns:repeat(2,1fr);margin-bottom:24px">
+        <div class="pulse-grid">
           <div class="growth-chart-card" style="margin-bottom:0">
             <div style="font-size:12px;font-weight:600;color:var(--text-secondary);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:12px"><i data-lucide="trophy"></i> Top Shoe Models</div>
             <div id="top-shoes-list" style="display:flex;flex-direction:column;gap:8px">
