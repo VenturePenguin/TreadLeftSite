@@ -2775,7 +2775,7 @@
               <input type="checkbox" id="auto-refresh-cb" onchange="toggleAutoRefresh(this.checked)">
               Auto
             </label>
-            <button class="batch-btn" onclick="loadTelemetry(true)">&#x1F504; Refresh</button>
+            <button class="batch-btn" onclick="loadTelemetry(true)"><i data-lucide="refresh-cw"></i> Refresh</button>
             <button class="batch-btn" onclick="exportPulseToCSV()" title="Export metrics to CSV"><i data-lucide="download"></i> CSV</button>
           </div>
         </div>
@@ -3208,7 +3208,7 @@
           <h2><i data-lucide="edit-3"></i> Blog CMS</h2>
           <div style="display:flex;gap:8px;margin-left:auto;align-items:center">
             <select class="cohort-select" style="max-width:220px" onchange="bcGenDraft(this.value);this.value=''">
-              <option value="">✨ Generate Data Draft…</option>
+              <option value="">Generate Data Draft…</option>
               <option value="value">Top 5 Best-Value Shoes (£/km)</option>
               <option value="brands">Brand Durability Head-to-Head</option>
               <option value="workhorses">High-Mileage Workhorses (500+ km)</option>
@@ -3248,9 +3248,9 @@
                 <button class="cs-btn" onclick="bcCmd('formatBlock','<blockquote>')" title="Blockquote">❝</button>
                 <button class="cs-btn" onclick="bcCmd('insertOrderedList')" title="Ordered list">1.</button>
                 <button class="cs-btn" onclick="bcCmd('insertUnorderedList')" title="Bullet list">•</button>
-                <button class="cs-btn" onclick="bcLink()" title="Insert link">🔗</button>
-                <button class="cs-btn" id="bc-img-btn" onclick="bcImage()" title="Upload image">🖼</button>
-                <button class="cs-btn" onclick="bcCmd('removeFormat')" title="Clear formatting">⌫</button>
+                <button class="cs-btn" onclick="bcLink()" title="Insert link"><i data-lucide="link" style="width:13px;height:13px"></i></button>
+                <button class="cs-btn" id="bc-img-btn" onclick="bcImage()" title="Upload image"><i data-lucide="image" style="width:13px;height:13px"></i></button>
+                <button class="cs-btn" onclick="bcCmd('removeFormat')" title="Clear formatting"><i data-lucide="remove-formatting" style="width:13px;height:13px"></i></button>
                 <button class="cs-btn" id="bc-src-btn" onclick="bcToggleSource()" title="Edit raw HTML">&lt;/&gt;</button>
               </div>
               <div id="bc-editor" class="bc-editor" contenteditable="true" style="min-height:280px"></div>
@@ -3515,7 +3515,7 @@
               <div class="health-card-sub">activities with no shoe assigned</div>
             </div>
             <div class="health-card accent-green">
-              <div class="health-card-icon">⏰</div>
+              <div class="health-card-icon"><i data-lucide="clock"></i></div>
               <div class="health-card-label">Last Scraper Run</div>
               <div class="health-card-value loading-val" id="h-cron-val" style="font-size:18px;line-height:1.3;">—</div>
               <div class="health-card-sub" id="h-cron-sub">based on last deal update</div>
@@ -3548,7 +3548,7 @@
               <button class="sync-filter-btn active" data-filter="all"    onclick="setSyncFilter('all')">All</button>
               <button class="sync-filter-btn"         data-filter="ok"     onclick="setSyncFilter('ok')"><i data-lucide="check-circle"></i> OK</button>
               <button class="sync-filter-btn"         data-filter="error"  onclick="setSyncFilter('error')"><i data-lucide="x-circle"></i> Errors</button>
-              <button class="sync-filter-btn"         data-filter="skipped" onclick="setSyncFilter('skipped')">⏭ Skipped</button>
+              <button class="sync-filter-btn"         data-filter="skipped" onclick="setSyncFilter('skipped')"><i data-lucide="skip-forward"></i> Skipped</button>
             </div>
             <button class="sync-refresh-btn" onclick="fetchWebhookLogs()">
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"></polyline><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path></svg>
@@ -4706,7 +4706,7 @@
 
       const btn = document.querySelector('.batch-btn');
       btn.disabled = true;
-      btn.textContent = '⏳ Approving...';
+      btn.textContent = 'Approving…';
 
       let approved = 0, failed = 0;
       for (const shoe of pendingData) {
@@ -4881,7 +4881,7 @@
         if (!eligible.length) { showToast('No alias rows to approve', 'error'); return; }
         if (!confirm(`Approve all ${eligible.length} pending alias rows?`)) return;
         const btn = document.getElementById('dq-approve-all-btn');
-        btn.disabled = true; btn.textContent = '⏳ Approving…';
+        btn.disabled = true; btn.textContent = 'Approving…';
         const ids = eligible.map(r => r.id);
         const { error } = await getSupabase()
           .from('retailer_product_aliases')
@@ -4897,7 +4897,7 @@
       if (!confirm(`Approve all ${pendingData.length} pending items?`)) return;
       if (!pendingData.length) { showToast('No items to approve', 'error'); return; }
       const btn = document.getElementById('dq-approve-all-btn');
-      btn.disabled = true; btn.textContent = '⏳ Approving...';
+      btn.disabled = true; btn.textContent = 'Approving…';
       let approved = 0, failed = 0;
       for (const shoe of pendingData) {
         try {
@@ -6604,7 +6604,7 @@
           ? `${row.object_type}.${row.aspect_type}`
           : row.object_type || '—';
         const statusClass = row.status === 'ok' ? 'ok' : row.status === 'error' ? 'error' : 'skipped';
-        const statusIcon  = row.status === 'ok' ? '<i data-lucide="check"></i>' : row.status === 'error' ? '<i data-lucide="x"></i>' : '⏭';
+        const statusIcon  = row.status === 'ok' ? '<i data-lucide="check"></i>' : row.status === 'error' ? '<i data-lucide="x"></i>' : '<i data-lucide="skip-forward"></i>';
         const statusLabel = row.status === 'ok' ? '200 OK' : row.status === 'error' ? 'Error' : 'Skipped';
 
         const errTip = row.error_message
@@ -7538,7 +7538,7 @@
       const btn = document.getElementById(`merge-btn-${groupKey}`);
       if (btn) {
         btn.disabled = true;
-        btn.textContent = '⏳ Merging…';
+        btn.textContent = 'Merging…';
       }
 
       const result = await performClusterMerge(groupKey);
@@ -7566,7 +7566,7 @@
       const btn = document.getElementById('dup-bulk-merge-btn');
       if (btn) {
         btn.disabled = true;
-        btn.textContent = `⏳ Merging 0 / ${keys.length}…`;
+        btn.textContent = `Merging 0 / ${keys.length}…`;
       }
 
       let done = 0;
@@ -7583,7 +7583,7 @@
           if (!firstError) firstError = result.errors[0];
           break;
         }
-        if (btn) btn.textContent = `⏳ Merging ${done} / ${keys.length}…`;
+        if (btn) btn.textContent = `Merging ${done} / ${keys.length}…`;
       }
 
       if (btn) {
@@ -7699,7 +7699,7 @@
       { label: 'Cohorts', view: 'user-cohorts', icon: 'target' },
       { label: '＋ New Manual Creator', icon: 'user-plus', act: () => { navigate('creator-seeding'); csManualOpen(); } },
       { label: '＋ New Blog Post', icon: 'edit-3', act: () => { navigate('blog-cms'); setTimeout(bcNewPost, 60); } },
-      { label: '🚀 Rebuild Static SEO', icon: 'rocket', act: () => ghTriggerSeo() },
+      { label: 'Rebuild Static SEO', icon: 'rocket', act: () => ghTriggerSeo() },
     ];
     let cmdSelectedIdx = 0;
     let cmdFiltered = [...CMD_ITEMS];
@@ -7725,11 +7725,11 @@
       const items = CMD_ITEMS.filter(item => item.label.toLowerCase().includes(q));
       if (!q) return items;
       (csLeads || []).filter(l => (l.creator_name || '').toLowerCase().includes(q)).slice(0, 6)
-        .forEach(l => items.push({ label: `👟 ${l.creator_name}`, icon: 'send', act: () => { navigate('creator-seeding'); csSelectLead(l.id); } }));
+        .forEach(l => items.push({ label: `${l.creator_name}`, icon: 'send', act: () => { navigate('creator-seeding'); csSelectLead(l.id); } }));
       (cgaRows || []).filter(r => (`${r.brand} ${r.model}`).toLowerCase().includes(q)).slice(0, 6)
-        .forEach(r => items.push({ label: `📊 ${r.brand} ${r.model}`, icon: 'bar-chart-2', act: () => { navigate('consensus-manager'); setTimeout(() => { document.getElementById('cga-search').value = `${r.brand} ${r.model}`; cgaRender(); }, 60); } }));
+        .forEach(r => items.push({ label: `${r.brand} ${r.model}`, icon: 'bar-chart-2', act: () => { navigate('consensus-manager'); setTimeout(() => { document.getElementById('cga-search').value = `${r.brand} ${r.model}`; cgaRender(); }, 60); } }));
       (bcPosts || []).filter(p => (p.title || '').toLowerCase().includes(q)).slice(0, 6)
-        .forEach(p => items.push({ label: `📝 ${p.title}`, icon: 'file-text', act: () => { navigate('blog-cms'); setTimeout(() => bcEdit(p.id), 80); } }));
+        .forEach(p => items.push({ label: `${p.title}`, icon: 'file-text', act: () => { navigate('blog-cms'); setTimeout(() => bcEdit(p.id), 80); } }));
       return items;
     }
     function filterCmdResults(query) {
@@ -7784,10 +7784,11 @@
       }
       list.innerHTML = toastHistory.map(t =>
         `<div class="toast-tray-item">
-          <div>${t.type === 'error' ? '❌' : '✅'} ${escapeHtml(t.message)}</div>
+          <div>${t.type === 'error' ? '<i data-lucide="x-circle" style="width:12px;height:12px;vertical-align:-1px" style="width:12px;height:12px;vertical-align:-2px;color:#dc2626"></i>' : '<i data-lucide="check-circle" style="width:12px;height:12px;vertical-align:-1px" style="width:12px;height:12px;vertical-align:-2px;color:#16a34a"></i>'} ${escapeHtml(t.message)}</div>
           <div class="toast-tray-time">${t.time.toLocaleTimeString()}</div>
         </div>`
       ).join('');
+      if (window.lucide) lucide.createIcons();
     }
     function toggleToastTray() {
       document.getElementById('toast-tray').classList.toggle('open');
@@ -8444,15 +8445,15 @@
       { key: 'all', label: 'All' },
       { key: 'pending_review', label: 'Pending Review' },
       { key: 'contacted', label: 'Contacted' },
-      { key: 'followup', label: '⏰ Follow-Up Due (5d+)' },
+      { key: 'followup', label: 'Follow-Up Due (5d+)' },
       { key: 'replied', label: 'Replied' },
-      { key: 'claimed', label: 'Claimed 🔥' },
+      { key: 'claimed', label: 'Claimed' },
       { key: 'dismissed', label: 'Dismissed' },
     ];
     const CS_STATUS_META = {
       pending_review: { label: 'Pending', bg: 'rgba(245,158,11,.14)', fg: '#d97706' },
       contacted:      { label: 'Contacted', bg: 'rgba(59,130,246,.12)', fg: '#2563eb' },
-      replied:        { label: 'Replied 💬', bg: 'rgba(168,85,247,.14)', fg: '#9333ea' },
+      replied:        { label: 'Replied', bg: 'rgba(168,85,247,.14)', fg: '#9333ea' },
       claimed:        { label: 'Claimed', bg: 'rgba(34,197,94,.12)', fg: '#16a34a' },
       dismissed:      { label: 'Dismissed', bg: 'rgba(100,116,139,.14)', fg: '#64748b' }
     };
@@ -8511,7 +8512,7 @@
         <span style="font-size:11px;color:var(--text-muted);align-self:center">Sort:</span>
         <button class="cs-pill ${csSort === 'score' ? 'active' : ''}" onclick="csSetSort('score')">Score (ROI)</button>
         <button class="cs-pill ${csSort === 'newest' ? 'active' : ''}" onclick="csSetSort('newest')">Newest</button>
-        <button class="cs-pill ${csConsensusOpen ? 'active' : ''}" onclick="csToggleConsensus()" style="margin-left:auto">📊 Consensus ${csConsensusOpen ? '▾' : '▸'}</button>
+        <button class="cs-pill ${csConsensusOpen ? 'active' : ''}" onclick="csToggleConsensus()" style="margin-left:auto"><i data-lucide="bar-chart-2" style="width:12px;height:12px;vertical-align:-1px"></i> Consensus ${csConsensusOpen ? '▾' : '▸'}</button>
         ${csConsensusOpen ? `<div style="flex-basis:100%">${csRenderConsensus()}</div>` : ''}
         <div style="flex-basis:100%;display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;font-size:11px;align-items:center">
           ${(() => {
@@ -8519,13 +8520,13 @@
             const contacted = csLeads.filter(l => ['contacted', 'replied', 'claimed'].includes(l.status));
             const n = { total: csLeads.length, contacted: contacted.length, viewed: contacted.filter(l => (l.snapshot_views || 0) > 0).length, replied: c('replied') + c('claimed'), claimed: c('claimed') };
             const pct = (a, b) => b ? Math.round(a / b * 100) + '%' : '—';
-            const steps = [['Total Leads', n.total, null], ['Contacted', n.contacted, pct(n.contacted, n.total)], ['👀 Viewed', n.viewed, pct(n.viewed, n.contacted) + ' of contacted'], ['Replied', n.replied, pct(n.replied, n.contacted)], ['Claimed', n.claimed, pct(n.claimed, n.contacted)], ['📲 Installs', csLeads.reduce((sum, l) => sum + Number(l.attributed_installs || 0), 0), null]];
+            const steps = [['Total Leads', n.total, null], ['Contacted', n.contacted, pct(n.contacted, n.total)], ['<i data-lucide="eye" style="width:11px;height:11px;vertical-align:-1px"></i> Viewed', n.viewed, pct(n.viewed, n.contacted) + ' of contacted'], ['Replied', n.replied, pct(n.replied, n.contacted)], ['Claimed', n.claimed, pct(n.claimed, n.contacted)], ['<i data-lucide="smartphone" style="width:11px;height:11px;vertical-align:-1px"></i> Installs', csLeads.reduce((sum, l) => sum + Number(l.attributed_installs || 0), 0), null]];
             /* best contacted_via channel by view rate */
             const byChan = {};
             contacted.forEach(l => { const v = l.contacted_via || 'unknown'; byChan[v] = byChan[v] || { n: 0, views: 0 }; byChan[v].n++; if ((l.snapshot_views || 0) > 0) byChan[v].views++; });
             const best = Object.entries(byChan).filter(([, v]) => v.n >= 2).sort((a, b) => b[1].views / b[1].n - a[1].views / a[1].n)[0];
             return steps.map(([l, v, r]) => `<span class="cs-mini-pill">${l} <b>${v}</b>${r ? ` <span style="opacity:.6">(${r})</span>` : ''}</span>`).join('<span style="color:var(--text-muted)">→</span>')
-              + (best ? `<span class="cs-mini-pill" style="background:#dcfce7;color:#166534;font-weight:700" title="Best channel by snapshot view rate">★ best: ${best[0].replace('_', ' ')} · ${Math.round(best[1].views / best[1].n * 100)}% viewed</span>` : '');
+              + (best ? `<span class="cs-mini-pill" style="background:#dcfce7;color:#166534;font-weight:700" title="Best channel by snapshot view rate"><i data-lucide="star" style="width:11px;height:11px;vertical-align:-1px"></i> best: ${best[0].replace('_', ' ')} · ${Math.round(best[1].views / best[1].n * 100)}% viewed</span>` : '');
           })()}
         </div>`;
     }
@@ -8580,16 +8581,16 @@
           </div>
           <div class="cs-lead-title" title="${escapeHtml(lead.video_title || '')}">${escapeHtml(lead.video_title || '—')}</div>
           <div class="cs-lead-pills">
-            <span class="cs-mini-pill">👟 ${fs.total_shoes || 0} Shoes</span>
+            <span class="cs-mini-pill"><i data-lucide="footprints" style="width:11px;height:11px;vertical-align:-1px"></i> ${fs.total_shoes || 0} Shoes</span>
             <span class="cs-mini-pill">Avg ${csMoney(fs.avg_cost_per_km)}/km</span>
             <span class="cs-mini-pill">Health ${fs.health_score || 0}%</span>
-            <span class="cs-installs">📲 ${Number(lead.attributed_installs || 0)} Installs</span>
+            <span class="cs-installs"><i data-lucide="smartphone" style="width:11px;height:11px;vertical-align:-1px"></i> ${Number(lead.attributed_installs || 0)} Installs</span>
             ${lead.rotation_confidence ? `<span class="cs-mini-pill" style="color:${lead.rotation_confidence === 'high' ? '#16a34a' : lead.rotation_confidence === 'medium' ? '#d97706' : '#64748b'}">◈ ${lead.rotation_confidence}</span>` : ''}
-            ${lead.status === 'contacted' && lead.follow_up_at && new Date(lead.follow_up_at).getTime() <= Date.now() ? `<span class="cs-mini-pill" style="background:#fee2e2;color:#b91c1c">⏰ overdue</span>` : ''}
-            ${lead.snapshot_views > 0 ? `<span class="cs-mini-pill" style="background:#dcfce7;color:#166534;font-weight:700">👀 Viewed ${lead.snapshot_views}×</span>` : ''}
-            ${lead.claimed_at ? `<span class="cs-mini-pill" style="background:#fef3c7;color:#b45309;font-weight:700">✓ Claimed</span>` : ''}
+            ${lead.status === 'contacted' && lead.follow_up_at && new Date(lead.follow_up_at).getTime() <= Date.now() ? `<span class="cs-mini-pill" style="background:#fee2e2;color:#b91c1c"><i data-lucide="alarm-clock" style="width:11px;height:11px;vertical-align:-1px"></i> overdue</span>` : ''}
+            ${lead.snapshot_views > 0 ? `<span class="cs-mini-pill" style="background:#dcfce7;color:#166534;font-weight:700"><i data-lucide="eye" style="width:11px;height:11px;vertical-align:-1px"></i> Viewed ${lead.snapshot_views}×</span>` : ''}
+            ${lead.claimed_at ? `<span class="cs-mini-pill" style="background:#fef3c7;color:#b45309;font-weight:700"><i data-lucide="check" style="width:11px;height:11px;vertical-align:-1px"></i> Claimed</span>` : ''}
             ${lead.last_contacted_at ? `<span class="cs-mini-pill" title="${escapeHtml(lead.last_contacted_at)}">Contacted ${csRelTime(lead.last_contacted_at)} ago${lead.contacted_via ? ` via ${lead.contacted_via.replace('_', ' ')}` : ''}</span>` : ''}
-            ${lead.reply_sentiment === 'positive' ? `<span class="cs-mini-pill" style="background:#dcfce7;color:#166534">🔥 Hot Reply</span>` : lead.reply_sentiment === 'negative' ? `<span class="cs-mini-pill" style="color:#b91c1c">👎 negative</span>` : ''}
+            ${lead.reply_sentiment === 'positive' ? `<span class="cs-mini-pill" style="background:#dcfce7;color:#166534"><i data-lucide="flame" style="width:11px;height:11px;vertical-align:-1px"></i> Hot Reply</span>` : lead.reply_sentiment === 'negative' ? `<span class="cs-mini-pill" style="color:#b91c1c"><i data-lucide="thumbs-down" style="width:11px;height:11px;vertical-align:-1px"></i> negative</span>` : ''}
             <span class="cs-mini-pill" style="background:rgba(59,130,246,.12);color:#2563eb;font-weight:700" title="Lead score">${csLeadScore(lead)}</span>
             <span class="cs-status-badge" style="background:${meta.bg};color:${meta.fg}">${meta.label}</span>
           </div>
@@ -8775,8 +8776,8 @@
               <span class="cs-mini-pill">${Math.round(r.avg_mileage_km || 0)} km</span>
               <span class="cs-mini-pill" style="color:#d97706;font-weight:700">${csMoney(r.avg_cost_per_km)}/km</span>
               <button class="cs-copy-btn" title="Edit canonical RRP across all leads" onclick="cgaEditRrp(${idx})">£ RRP</button>
-              <button class="cs-copy-btn" title="Rename/merge model across all leads" onclick="cgaRename(${idx})">✎ Rename</button>
-              <button class="cs-copy-btn" style="color:#dc2626" title="Remove this model from all rotations" onclick="cgaPurge(${idx})">🗑 Purge</button>
+              <button class="cs-copy-btn" title="Rename/merge model across all leads" onclick="cgaRename(${idx})"><i data-lucide="pencil" style="width:11px;height:11px;vertical-align:-1px"></i> Rename</button>
+              <button class="cs-copy-btn" style="color:#dc2626" title="Remove this model from all rotations" onclick="cgaPurge(${idx})"><i data-lucide="trash-2" style="width:11px;height:11px;vertical-align:-1px"></i> Purge</button>
             </div>`;
           }).join('')}</div>`
         : '<div class="cs-panel"><div class="empty"><p>No models match</p></div></div>';
@@ -8980,7 +8981,7 @@
       else res = await getSupabase().from('blog_posts').insert({ ...row, created_at: new Date().toISOString() });
       if (res.error) { showToast('Save failed: ' + res.error.message, 'error'); return; }
       bcClose();
-      showToast(status === 'published' ? `Published — live at /blog/${slug} (static page builds at 09:00 UTC or via 🚀 button)` : 'Draft saved', 'success');
+      showToast(status === 'published' ? `Published — live at /blog/${slug} (static page builds at 09:00 UTC or via Rebuild Static SEO)` : 'Draft saved', 'success');
       loadBlogPosts();
     }
     async function bcDelete(id) {
@@ -9007,7 +9008,7 @@
           headers: { Authorization: 'Bearer ' + pat.trim(), Accept: 'application/vnd.github+json' },
           body: JSON.stringify({ ref: 'main' })
         });
-        if (r.status === 204) showToast('🚀 Static SEO build triggered on GitHub Actions (~45s to live)', 'success');
+        if (r.status === 204) showToast('Static SEO build triggered on GitHub Actions (~45s to live)', 'success');
         else if (r.status === 401 || r.status === 403) { localStorage.removeItem('tl_gh_pat'); showToast('GitHub auth failed — token cleared, click to re-enter', 'error'); }
         else showToast('Trigger failed: HTTP ' + r.status, 'error');
       } catch (err) {
@@ -9105,14 +9106,14 @@
           <div class="cs-fleet-head">
             <div>
               <div class="cs-fleet-creator">${escapeHtml(lead.creator_name)}</div>
-              <span class="cs-installs">📲 ${Number(lead.attributed_installs || 0)} Installs</span>
+              <span class="cs-installs"><i data-lucide="smartphone" style="width:11px;height:11px;vertical-align:-1px"></i> ${Number(lead.attributed_installs || 0)} Installs</span>
               <div style="font-size:11px;color:var(--text-muted);margin-top:2px">${escapeHtml(lead.creator_handle || '')} · ${csFmtSubs(lead.subscriber_count)}</div>
             </div>
             ${snapshotUrl ? `<a href="${snapshotUrl}" target="_blank" rel="noopener" style="color:var(--text-muted)" title="Open public snapshot"><i data-lucide="external-link" style="width:16px;height:16px"></i></a>` : ''}
           </div>
           ${lead.snapshot_views > 0 || lead.claimed_at ? `<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px">
-            ${lead.snapshot_views > 0 ? `<span class="cs-mini-pill" style="background:#dcfce7;color:#166534;font-weight:700">👀 Viewed ${lead.snapshot_views}×</span>` : ''}
-            ${lead.claimed_at ? `<span class="cs-mini-pill" style="background:#fef3c7;color:#b45309;font-weight:700">✓ Claimed ${csRelTime(lead.claimed_at)} ago</span>` : ''}
+            ${lead.snapshot_views > 0 ? `<span class="cs-mini-pill" style="background:#dcfce7;color:#166534;font-weight:700"><i data-lucide="eye" style="width:11px;height:11px;vertical-align:-1px"></i> Viewed ${lead.snapshot_views}×</span>` : ''}
+            ${lead.claimed_at ? `<span class="cs-mini-pill" style="background:#fef3c7;color:#b45309;font-weight:700"><i data-lucide="check" style="width:11px;height:11px;vertical-align:-1px"></i> Claimed ${csRelTime(lead.claimed_at)} ago</span>` : ''}
             ${lead.last_contacted_at ? `<span class="cs-mini-pill">Contacted ${csRelTime(lead.last_contacted_at)} ago${lead.contacted_via ? ` via ${lead.contacted_via.replace('_', ' ')}` : ''}</span>` : ''}
           </div>` : lead.last_contacted_at ? `<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px"><span class="cs-mini-pill">Contacted ${csRelTime(lead.last_contacted_at)} ago${lead.contacted_via ? ` via ${lead.contacted_via.replace('_', ' ')}` : ''}</span></div>` : ''}
           <div class="cs-fleet-stats">
@@ -9121,7 +9122,7 @@
             <div class="cs-fleet-stat"><div class="cs-fleet-stat-v">${(fs.total_km || 0).toLocaleString()}</div><div class="cs-fleet-stat-l">Total km</div></div>
             <div class="cs-fleet-stat"><div class="cs-fleet-stat-v">${csMoney(fs.avg_cost_per_km)}</div><div class="cs-fleet-stat-l">Avg /km</div></div>
           </div>
-          ${fs.best_roi_shoe ? `<div class="cs-roi-callout">🏆 Best ROI: ${escapeHtml(fs.best_roi_shoe)} at ${csMoney(fs.best_roi_value)}/km</div>` : ''}
+          ${fs.best_roi_shoe ? `<div class="cs-roi-callout"><i data-lucide="trophy" style="width:12px;height:12px;vertical-align:-1px"></i> Best ROI: ${escapeHtml(fs.best_roi_shoe)} at ${csMoney(fs.best_roi_value)}/km</div>` : ''}
           <div>${csShoeDraftOf(lead).map(csShoeEditRow).join('') || '<div style="font-size:12px;color:#94a3b8">No shoes — add them below</div>'}</div>
           <div style="display:flex;gap:8px;margin-top:10px">
             <button class="cs-btn" onclick="csShoeAdd()"><i data-lucide="plus"></i> Add Shoe</button>
