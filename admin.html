@@ -648,6 +648,7 @@
       transition: all .15s;
     }
     .cmdk-hint:hover { border-color: #f97316; color: #f97316; }
+    .cmdk-search-icon { display: none; }
     .cmdk-hint kbd {
       font-family: inherit; font-size: 10px; background: var(--bg-surface);
       border: 1px solid var(--border); border-radius: 3px;
@@ -676,7 +677,9 @@
       .topbar-brand { white-space: nowrap; font-size: 15px; }
       .topbar-brand span { display: none; }
       .topbar-breadcrumb { display: none !important; }
-      .cmdk-hint { display: none; }
+      .cmdk-hint { padding: 5px 7px; }
+      .cmdk-hint kbd { display: none; }
+      .cmdk-search-icon { display: block; width: 14px; height: 14px; }
       .logout-btn { padding: 6px 10px; font-size: 12px; }
       /* View headers wrap instead of pushing actions off-screen */
       .view-header { flex-wrap: wrap; gap: 8px; row-gap: 10px; }
@@ -2576,7 +2579,7 @@
         <span class="topbar-breadcrumb" id="topbar-breadcrumb"></span>
       </div>
       <div style="display:flex;align-items:center;gap:8px;">
-        <span class="cmdk-hint" onclick="openCmdPalette()" title="Search"><kbd>⌘</kbd><kbd>K</kbd></span>
+        <span class="cmdk-hint" onclick="openCmdPalette()" title="Search"><i data-lucide="search" class="cmdk-search-icon"></i><kbd>⌘</kbd><kbd>K</kbd></span>
         <button class="topbar-bell" onclick="ghTriggerSeo(event)" title="Rebuild static SEO pages — snapshots, blog, sitemap (Shift-click to update token)" aria-label="Rebuild static SEO"><i data-lucide="rocket" style="width:16px;height:16px"></i></button>
         <button class="topbar-bell" id="topbar-bell" onclick="toggleToastTray()" title="Notifications" aria-label="Notifications">
           <i data-lucide="bell" style="width:16px;height:16px"></i>
