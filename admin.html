@@ -7969,35 +7969,81 @@
       if (typeof lucide !== 'undefined') lucide.createIcons();
     }
 
+    function escapeHtml(s) {
+      return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
+
+    function showChartError(canvasId, msg) {
+      const canvas = document.getElementById(canvasId);
+      if (!canvas) return;
+      const parent = canvas.parentElement;
+      canvas.style.display = 'none';
+      let overlay = parent.querySelector('.chart-empty-overlay');
+      if (!overlay) {
+        overlay = document.createElement('div');
+        overlay.className = 'chart-empty-overlay';
+        overlay.style.cssText = 'display:flex;align-items:center;justify-content:center;flex-direction:column;gap:6px;height:160px;color:var(--text-muted);font-size:12px;text-align:center;';
+        parent.appendChild(overlay);
+      }
+      overlay.innerHTML = `<i data-lucide="alert-triangle" style="width:24px;height:24px;opacity:.4"></i><div>${escapeHtml(msg)}</div>`;
+      const btn = document.createElement('button');
+      btn.textContent = 'Retry';
+      btn.style.cssText = 'margin-top:4px;padding:4px 14px;font-size:12px;border:1px solid var(--border);border-radius:6px;background:transparent;color:inherit;cursor:pointer;';
+      btn.onclick = () => loadChartData();
+      overlay.appendChild(btn);
+      if (typeof lucide !== 'undefined') lucide.createIcons();
+    }
+
+    function renderChartOrState(res, canvasId, renderFn) {
+      const canvas = document.getElementById(canvasId);
+      if (res.error) {
+        if (res.error.code === 'PGRST202') {
+          showChartEmpty(canvasId, 'Run the SQL migration to enable this chart');
+        } else {
+          showChartError(canvasId, `Chart failed to load (${res.error.message || 'server error'})`);
+        }
+        return false;
+      }
+      if (res.data && res.data.length) {
+        const overlay = canvas.parentElement.querySelector('.chart-empty-overlay');
+        if (overlay) overlay.remove();
+        canvas.style.display = '';
+        renderFn(res.data);
+        return true;
+      }
+      showChartEmpty(canvasId, 'No data yet');
+      return false;
+    }
+
     async function loadChartData() {
       try {
+        // Wait for a valid (refreshed) authenticated session before calling
+        // admin RPCs — idle tabs otherwise fire unauthenticated requests.
+        const client = getSupabase();
+        const { data: { session } } = await client.auth.getSession();
+        if (!session) return;
+
+        const callRpc = async (name, args) => {
+          try {
+            const r = await client.rpc(name, args);
+            return { data: r.error ? null : r.data, error: r.error || null };
+          } catch (e) {
+            return { data: null, error: { message: e && e.message ? e.message : 'network error' } };
+          }
+        };
         const [growthRes, retentionRes, syncRes] = await Promise.all([
-          getSupabase().rpc('get_daily_growth', { days: 30 }).then(r => { if (r.error) throw r.error; return r.data; }).catch(() => null),
-          getSupabase().rpc('get_daily_retention', { days: 30 }).then(r => { if (r.error) throw r.error; return r.data; }).catch(() => null),
-          getSupabase().rpc('get_hourly_sync_health').then(r => { if (r.error) throw r.error; return r.data; }).catch(() => null),
+          callRpc('get_daily_growth', { days: 30 }),
+          callRpc('get_daily_retention', { days: 30 }),
+          callRpc('get_hourly_sync_health'),
         ]);
         // Growth
-        if (growthRes && growthRes.length) {
-          document.getElementById('chart-user-growth').style.display = '';
-          renderGrowthChart(growthRes);
-          renderSparkline('sparkline-dau', growthRes.map(d => d.dau || 0), '#10b981');
-        } else {
-          showChartEmpty('chart-user-growth', 'Run the SQL migration to enable this chart');
+        if (renderChartOrState(growthRes, 'chart-user-growth', renderGrowthChart)) {
+          renderSparkline('sparkline-dau', growthRes.data.map(d => d.dau || 0), '#10b981');
         }
         // Retention
-        if (retentionRes && retentionRes.length) {
-          document.getElementById('chart-retention-trend').style.display = '';
-          renderRetentionChart(retentionRes);
-        } else {
-          showChartEmpty('chart-retention-trend', 'Run the SQL migration to enable this chart');
-        }
+        renderChartOrState(retentionRes, 'chart-retention-trend', renderRetentionChart);
         // Sync Health
-        if (syncRes && syncRes.length) {
-          document.getElementById('chart-sync-health').style.display = '';
-          renderSyncHealthChart(syncRes);
-        } else {
-          showChartEmpty('chart-sync-health', 'Run the SQL migration to enable this chart');
-        }
+        renderChartOrState(syncRes, 'chart-sync-health', renderSyncHealthChart);
       } catch (err) {
         console.warn('Chart data load error:', err);
       }
