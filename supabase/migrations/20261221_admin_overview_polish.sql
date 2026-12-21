@@ -57,13 +57,13 @@ BEGIN
       (SELECT COUNT(*)
          FROM user_gear_items
         WHERE is_retired = TRUE
-          AND updated_at >= NOW() - INTERVAL '24 hours'),
+          AND COALESCE(retired_at, updated_at) >= NOW() - INTERVAL '24 hours'),
 
     'shoes_retired_30d',
       (SELECT COUNT(*)
          FROM user_gear_items
         WHERE is_retired = TRUE
-          AND updated_at >= NOW() - INTERVAL '30 days'),
+          AND COALESCE(retired_at, updated_at) >= NOW() - INTERVAL '30 days'),
 
     'shoes_retired_total',
       (SELECT COUNT(*)
@@ -236,3 +236,52 @@ $$;
 -- ── Privileges (re-applied) ─────────────────────────────────────────────
 REVOKE EXECUTE ON FUNCTION public.get_platform_telemetry() FROM anon, public;
 GRANT  EXECUTE ON FUNCTION public.get_platform_telemetry() TO authenticated, service_role;
+
+-- ── Fix: 'skipped' webhooks are not failed syncs ────────────────────────
+--  The #18 version counted every non-'ok' status as failed. Skipped events
+--  (e.g. non-run or duplicate webhook aspects) are routine, so only genuine
+--  'error' rows count as failed. Signature unchanged -> CREATE OR REPLACE.
+CREATE OR REPLACE FUNCTION public.get_hourly_sync_health()
+RETURNS TABLE (
+  bucket_hour timestamptz,
+  success bigint,
+  failed bigint
+)
+LANGUAGE plpgsql STABLE
+SECURITY DEFINER
+SET search_path = public
+AS $$
+BEGIN
+  IF auth.uid() IS DISTINCT FROM '2160b14e-6684-4b15-b333-0490955a2557'::uuid THEN
+    RAISE insufficient_privilege;
+  END IF;
+
+  RETURN QUERY
+  WITH hours AS (
+    SELECT generate_series(
+      date_trunc('hour', NOW()) - INTERVAL '23 hours',
+      date_trunc('hour', NOW()),
+      '1 hour'::interval
+    ) AS h
+  ),
+  window_logs AS (
+    SELECT
+      date_trunc('hour', created_at) AS h,
+      CASE WHEN status = 'ok' THEN 1 ELSE 0 END AS is_success,
+      CASE WHEN status = 'error' THEN 1 ELSE 0 END AS is_failed
+    FROM public.strava_webhook_logs
+    WHERE created_at >= date_trunc('hour', NOW()) - INTERVAL '23 hours'
+  )
+  SELECT
+    hours.h AS bucket_hour,
+    COALESCE(SUM(w.is_success), 0)::bigint AS success,
+    COALESCE(SUM(w.is_failed), 0)::bigint AS failed
+  FROM hours
+  LEFT JOIN window_logs w ON w.h = hours.h
+  GROUP BY hours.h
+  ORDER BY hours.h;
+END;
+$$;
+
+REVOKE EXECUTE ON FUNCTION public.get_hourly_sync_health() FROM anon, public;
+GRANT  EXECUTE ON FUNCTION public.get_hourly_sync_health() TO authenticated, service_role;
