@@ -8316,7 +8316,7 @@
         const stored = localStorage.getItem('admin_sidebar_collapsed');
         const collapsed = stored
           ? JSON.parse(stored)
-          : ['governance', 'content', 'support'];
+          : ['governance'];
         collapsed.forEach(section => {
           const group = document.querySelector(`.sidebar-group[data-section="${section}"]`);
           if (group) {
