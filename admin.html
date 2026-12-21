@@ -49,6 +49,175 @@
       --input-bg:      #0d1117;
     }
 
+    /* ══ Shared primitives (single source of truth — edit these, not per-view copies) ══ */
+
+    /* KPI metric card surface */
+    .pulse-card, .stat-card, .health-card, .deal-metric-card, .rev-kpi-card, .grave-kpi-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 20px;
+      box-shadow: 0 1px 3px rgba(0,0,0,.06);
+      position: relative;
+      overflow: hidden;
+    }
+    .pulse-card::before, .stat-card::before, .health-card::before,
+    .deal-metric-card::before, .rev-kpi-card::before, .grave-kpi-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: var(--accent, transparent);
+    }
+    .pulse-value, .stat-value, .health-card-value, .deal-metric-val, .rev-kpi-value, .grave-kpi-value {
+      font-size: 28px;
+      font-weight: 800;
+      line-height: 1.1;
+      color: var(--text-primary);
+      font-variant-numeric: tabular-nums;
+    }
+    .pulse-label, .stat-label, .health-card-label, .deal-metric-label, .rev-kpi-label, .grave-kpi-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      letter-spacing: .05em;
+    }
+    .pulse-sub, .health-card-sub, .rev-kpi-sub, .grave-kpi-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    /* 3-up KPI grid */
+    .deal-metric-grid, .rev-kpi-grid, .grave-kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    @media (max-width: 760px) {
+      .deal-metric-grid, .rev-kpi-grid, .grave-kpi-grid { grid-template-columns: 1fr; }
+    }
+
+    /* Action buttons.
+       Base neutral button + solid variants. Size variants: .btn-sm, .btn-xs. */
+    .btn, .btn-primary, .batch-btn, .health-refresh-btn, .sync-refresh-btn, .dup-refresh-btn,
+    .deal-btn-primary, .deal-btn-secondary, .cs-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 16px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--text-primary);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all .15s;
+      text-decoration: none;
+    }
+    .btn:hover, .batch-btn:hover, .health-refresh-btn:hover, .sync-refresh-btn:hover,
+    .dup-refresh-btn:hover, .deal-btn-secondary:hover, .cs-btn:hover {
+      border-color: #f97316;
+      color: #f97316;
+      background: rgba(249,115,22,0.06);
+    }
+    .btn:disabled, .btn-primary:disabled, .batch-btn:disabled, .health-refresh-btn:disabled,
+    .sync-refresh-btn:disabled, .dup-refresh-btn:disabled, .deal-btn-primary:disabled,
+    .deal-btn-secondary:disabled, .cs-btn:disabled {
+      opacity: .5;
+      cursor: not-allowed;
+    }
+    .btn-primary, .deal-btn-primary {
+      background: #f97316;
+      border-color: #f97316;
+      color: #fff;
+    }
+    .btn-primary:hover, .deal-btn-primary:hover {
+      background: #ea580c;
+      border-color: #ea580c;
+      color: #fff;
+    }
+    .btn-success, .btn-approve, .cohort-export-btn {
+      background: #10b981;
+      border-color: #10b981;
+      color: #fff;
+    }
+    .btn-success:hover, .btn-approve:hover, .cohort-export-btn:hover {
+      background: #059669;
+      border-color: #059669;
+      color: #fff;
+    }
+    .btn-danger, .btn-reject {
+      background: #ef4444;
+      border-color: #ef4444;
+      color: #fff;
+    }
+    .btn-danger:hover, .btn-reject:hover {
+      background: #dc2626;
+      border-color: #dc2626;
+      color: #fff;
+    }
+    .btn-sm, .cs-btn { padding: 6px 12px; font-size: 12px; }
+
+    /* Data table shell + table */
+    .data-table-wrap, .deal-table-wrap, .rev-perf-table-wrap, .grave-table-wrap,
+    .cohort-table-wrap, .ledger-table-wrap, .sync-table-wrap {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .data-table, .deal-table, .rev-perf-table, .grave-table,
+    .cohort-table, .ledger-table, .sync-table, .health-table, .support-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    .data-table th, .deal-table th, .rev-perf-table th, .grave-table th,
+    .cohort-table th, .ledger-table th, .sync-table th, .health-table th, .support-table th {
+      background: var(--bg-card);
+      padding: 11px 16px;
+      text-align: left;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      letter-spacing: .05em;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    .data-table td, .deal-table td, .rev-perf-table td, .grave-table td,
+    .cohort-table td, .ledger-table td, .sync-table td, .health-table td, .support-table td {
+      padding: 11px 16px;
+      border-bottom: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      vertical-align: middle;
+    }
+    .data-table tbody tr:last-child td, .deal-table tbody tr:last-child td,
+    .rev-perf-table tbody tr:last-child td, .grave-table tbody tr:last-child td,
+    .cohort-table tbody tr:last-child td, .ledger-table tbody tr:last-child td,
+    .sync-table tbody tr:last-child td, .health-table tbody tr:last-child td,
+    .support-table tbody tr:last-child td,
+    .data-table tr:last-child td, .deal-table tr:last-child td,
+    .rev-perf-table tr:last-child td, .grave-table tr:last-child td,
+    .cohort-table tr:last-child td, .ledger-table tr:last-child td,
+    .sync-table tr:last-child td, .health-table tr:last-child td,
+    .support-table tr:last-child td { border-bottom: none; }
+    .data-table tbody tr:hover td, .deal-table tbody tr:hover td,
+    .rev-perf-table tbody tr:hover td, .grave-table tbody tr:hover td,
+    .cohort-table tbody tr:hover td, .ledger-table tbody tr:hover td,
+    .sync-table tbody tr:hover td, .health-table tbody tr:hover td,
+    .support-table tbody tr:hover td,
+    .data-table tr:hover td, .deal-table tr:hover td,
+    .rev-perf-table tr:hover td, .grave-table tr:hover td,
+    .cohort-table tr:hover td, .ledger-table tr:hover td,
+    .sync-table tr:hover td, .health-table tr:hover td,
+    .support-table tr:hover td { background: var(--bg-card); }
+
     body {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
       background: var(--bg-page);
@@ -263,25 +432,9 @@
       gap: 14px;
       margin-bottom: 24px;
     }
-    .pulse-card {
-      background: var(--bg-surface);
-      padding: 18px 16px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      box-shadow: 0 1px 3px rgba(0,0,0,.06);
-      position: relative;
-      overflow: hidden;
-    }
-    .pulse-card::before {
-      content: '';
-      position: absolute;
-      top: 0; left: 0; right: 0;
-      height: 3px;
-      background: var(--accent, #10b981);
-    }
-    .pulse-value { font-size: 32px; font-weight: 800; color: var(--text-primary); line-height: 1; margin-bottom: 6px; }
-    .pulse-label { font-size: 11px; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.06em; font-weight: 600; }
-    .pulse-sub   { font-size: 11px; color: var(--text-muted); margin-top: 4px; }
+    .pulse-value { margin-bottom: 6px; }
+    .pulse-label { letter-spacing: 0.06em; }
+    .pulse-sub   { margin-top: 4px; }
     .pulse-delta { font-size: 11px; font-weight: 600; color: #10b981; margin-top: 5px; }
 
     /* Funnel */
@@ -583,15 +736,8 @@
       gap: 14px;
       margin-bottom: 24px;
     }
-    .stat-card {
-      background: var(--bg-surface);
-      padding: 18px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      box-shadow: 0 1px 3px rgba(0,0,0,.06);
-    }
-    .stat-value { font-size: 30px; font-weight: 700; color: #10b981; }
-    .stat-label { font-size: 12px; color: var(--text-secondary); margin-top: 4px; font-weight: 500; }
+    .stat-value { color: #10b981; }
+    .stat-label { margin-top: 4px; }
 
     /* Batch actions */
     .batch-actions {
@@ -604,20 +750,7 @@
       border: 1px solid var(--border);
       box-shadow: 0 1px 3px rgba(0,0,0,.06);
     }
-    .batch-btn {
-      flex: 1;
-      padding: 10px;
-      background: var(--bg-surface);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      color: var(--text-primary);
-      cursor: pointer;
-      font-size: 13px;
-      font-weight: 500;
-      font-family: inherit;
-      transition: all 0.2s;
-    }
-    .batch-btn:hover { border-color: #f97316; color: #f97316; background: #fff7ed; }
+    .batch-actions .batch-btn { flex: 1; }
 
     /* Shoe cards */
     .shoe-list { display: flex; flex-direction: column; gap: 14px; }
@@ -689,28 +822,9 @@
     html.dark .suggested-match-score { color: #b45309; }
 
     .shoe-actions { display: flex; gap: 10px; padding: 0 20px 18px; }
-    .btn {
-      flex: 1;
-      padding: 9px 14px;
-      border: none;
-      border-radius: 8px;
-      font-size: 13px;
-      font-weight: 500;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      transition: all 0.2s;
-      font-family: inherit;
-    }
-    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
-    .btn-approve { background: #10b981; color: #fff; }
-    .btn-approve:hover:not(:disabled) { background: #059669; }
-    .btn-reject  { background: #ef4444; color: #fff; }
-    .btn-reject:hover:not(:disabled)  { background: #dc2626; }
-    .btn-edit    { background: var(--bg-subtle); color: var(--text-secondary); border: 1px solid var(--border); }
-    .btn-edit:hover:not(:disabled)    { background: var(--bg-subtle); filter: brightness(0.95); }
+    .shoe-actions .btn { flex: 1; }
+    .btn-edit    { background: var(--bg-subtle); color: var(--text-secondary); }
+    .btn-edit:hover:not(:disabled)    { background: var(--bg-subtle); color: var(--text-secondary); filter: brightness(0.95); }
 
     .edit-mode { padding: 16px 20px; }
     .edit-mode input {
@@ -975,20 +1089,6 @@
     }
     .dup-search-input:focus { border-color: #f97316; }
     .dup-search-input::placeholder { color: var(--text-muted); }
-    .dup-refresh-btn {
-      padding: 8px 16px;
-      background: var(--bg-surface);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      font-size: 13px;
-      font-weight: 500;
-      color: var(--text-primary);
-      cursor: pointer;
-      font-family: inherit;
-      transition: all 0.2s;
-    }
-    .dup-refresh-btn:hover { border-color: #f97316; color: #f97316; }
-
     /* ── System Health ── */
     .system-tab-bar {
       display: flex; gap: 4px; margin-bottom: 20px;
@@ -1012,22 +1112,6 @@
       margin-bottom: 24px;
     }
     .health-toolbar p { font-size: 13px; color: var(--text-secondary); }
-    .health-refresh-btn {
-      padding: 8px 18px;
-      background: var(--bg-surface);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      font-size: 13px;
-      font-weight: 500;
-      color: var(--text-primary);
-      cursor: pointer;
-      font-family: inherit;
-      transition: all 0.2s;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-    .health-refresh-btn:hover { border-color: #f97316; color: #f97316; }
     .health-refresh-btn.spinning svg { animation: spin 0.8s linear infinite; }
     .health-grid {
       display: grid;
@@ -1035,39 +1119,14 @@
       gap: 16px;
       margin-bottom: 32px;
     }
-    .health-card {
-      background: var(--bg-surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 22px 24px;
-      box-shadow: 0 1px 4px rgba(0,0,0,.05);
-      position: relative;
-      overflow: hidden;
-    }
-    .health-card::before {
-      content: '';
-      position: absolute;
-      top: 0; left: 0; right: 0;
-      height: 3px;
-      background: var(--accent, #e2e8f0);
-      border-radius: 14px 14px 0 0;
-    }
     .health-card.accent-orange { --accent: #f97316; }
     .health-card.accent-red    { --accent: #ef4444; }
     .health-card.accent-green  { --accent: #10b981; }
     .health-card.accent-blue   { --accent: #3b82f6; }
     .health-card-icon  { font-size: 28px; margin-bottom: 12px; }
-    .health-card-label { font-size: 12px; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 6px; }
-    .health-card-value {
-      font-size: 36px;
-      font-weight: 700;
-      color: var(--text-primary);
-      line-height: 1;
-      margin-bottom: 6px;
-      font-variant-numeric: tabular-nums;
-    }
+    .health-card-label { letter-spacing: 0.06em; margin-bottom: 6px; }
+    .health-card-value { margin-bottom: 6px; }
     .health-card-value.loading-val { font-size: 24px; color: var(--text-muted); }
-    .health-card-sub  { font-size: 12px; color: var(--text-muted); }
     .health-card.warn .health-card-value { color: #ef4444; }
     .health-section-title {
       font-size: 13px;
@@ -1077,26 +1136,6 @@
       letter-spacing: 0.07em;
       margin-bottom: 12px;
     }
-    .health-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 13px;
-    }
-    .health-table th {
-      text-align: left;
-      padding: 8px 12px;
-      color: var(--text-secondary);
-      font-weight: 600;
-      border-bottom: 1px solid var(--border-subtle);
-      background: var(--bg-subtle);
-    }
-    .health-table td {
-      padding: 10px 12px;
-      border-bottom: 1px solid var(--border-subtle);
-      color: var(--text-primary);
-      vertical-align: middle;
-    }
-    .health-table tr:last-child td { border-bottom: none; }
     .status-pill {
       display: inline-flex;
       align-items: center;
@@ -1131,51 +1170,6 @@
     }
     .sync-filter-btn.active { background: #1e293b; color: #fff; border-color: #1e293b; }
     .sync-filter-btn:hover:not(.active) { border-color: #f97316; color: #f97316; }
-    .sync-refresh-btn {
-      padding: 8px 16px;
-      background: var(--bg-surface);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      font-size: 13px;
-      font-weight: 500;
-      color: var(--text-primary);
-      cursor: pointer;
-      font-family: inherit;
-      transition: all 0.2s;
-      display: flex; align-items: center; gap: 6px;
-    }
-    .sync-refresh-btn:hover { border-color: #f97316; color: #f97316; }
-    .sync-table-wrap {
-      background: var(--bg-surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      overflow: hidden;
-    }
-    .sync-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 13px;
-    }
-    .sync-table th {
-      text-align: left;
-      padding: 10px 14px;
-      color: var(--text-secondary);
-      font-weight: 600;
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      border-bottom: 1px solid var(--border-subtle);
-      background: var(--bg-subtle);
-      white-space: nowrap;
-    }
-    .sync-table td {
-      padding: 11px 14px;
-      border-bottom: 1px solid var(--border-subtle);
-      vertical-align: middle;
-      color: var(--text-primary);
-    }
-    .sync-table tbody tr:last-child td { border-bottom: none; }
-    .sync-table tbody tr:hover td { background: var(--bg-subtle); }
     .sync-badge {
       display: inline-flex; align-items: center; gap: 5px;
       padding: 3px 10px;
@@ -1412,18 +1406,7 @@
     .brand-result-box.error { background: #fee2e2; color: #991b1b; display: block; }
 
     /* ── Deals Monitor ── */
-    .deal-metric-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 14px;
-      margin-bottom: 22px;
-    }
-    @media (max-width: 700px) { .deal-metric-grid { grid-template-columns: 1fr; } }
     .deal-metric-card {
-      background: var(--bg-surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 18px 20px;
       display: flex;
       align-items: center;
       gap: 14px;
@@ -1433,15 +1416,7 @@
       line-height: 1;
       flex-shrink: 0;
     }
-    .deal-metric-val {
-      font-size: 28px;
-      font-weight: 800;
-      color: #1e293b;
-      line-height: 1;
-    }
     .deal-metric-label {
-      font-size: 12px;
-      color: #64748b;
       margin-top: 3px;
     }
     .deal-metric-val.orange { color: #f97316; }
@@ -1456,35 +1431,7 @@
       align-items: center;
       gap: 8px;
     }
-    .deal-table-wrap {
-      background: var(--bg-surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      overflow: hidden;
-      margin-bottom: 20px;
-    }
-    .deal-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 13px;
-    }
-    .deal-table th {
-      text-align: left;
-      padding: 9px 14px;
-      font-size: 11px; font-weight: 600; color: var(--text-secondary);
-      text-transform: uppercase; letter-spacing: .05em;
-      border-bottom: 1px solid var(--border-subtle);
-      background: var(--bg-subtle);
-      white-space: nowrap;
-    }
-    .deal-table td {
-      padding: 10px 14px;
-      border-bottom: 1px solid var(--border-subtle);
-      color: var(--text-primary);
-      vertical-align: middle;
-    }
-    .deal-table tbody tr:last-child td { border-bottom: none; }
-    .deal-table tbody tr:hover td { background: var(--bg-subtle); }
+    .deal-table-wrap { margin-bottom: 20px; }
     .deal-shoe-thumb {
       width: 40px; height: 40px;
       border-radius: 8px;
@@ -1556,29 +1503,7 @@
     }
     .deal-form-group input:focus, .deal-form-group select:focus { border-color: #f97316; background: var(--bg-surface); }
     .deal-form-actions { display: flex; gap: 10px; justify-content: flex-end; }
-    .deal-btn-primary {
-      padding: 10px 22px;
-      background: #f97316;
-      color: #fff;
-      border: none;
-      border-radius: 8px;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-      font-family: inherit;
-    }
-    .deal-btn-primary:hover { background: #ea580c; }
-    .deal-btn-secondary {
-      padding: 10px 18px;
-      background: var(--bg-surface);
-      color: var(--text-secondary);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      font-size: 13px;
-      font-weight: 500;
-      cursor: pointer;
-      font-family: inherit;
-    }
+    .deal-btn-secondary { color: var(--text-secondary); }
     .deal-action-btn {
       padding: 4px 10px;
       border-radius: 6px;
@@ -1612,6 +1537,10 @@
     }
     .support-search-input:focus { border-color: #f97316; background: var(--bg-surface); }
     .support-search-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
       padding: 11px 22px;
       background: #f97316;
       color: #fff;
@@ -1624,7 +1553,7 @@
       white-space: nowrap;
       transition: background 0.15s;
     }
-    .support-search-btn:hover:not(:disabled) { background: #ea6c0a; }
+    .support-search-btn:hover:not(:disabled) { background: #ea580c; }
     .support-search-btn:disabled { opacity: 0.5; cursor: not-allowed; }
     .support-results { display: none; }
     .support-results.visible { display: block; }
@@ -1664,24 +1593,6 @@
       overflow: hidden;
       margin-bottom: 16px;
     }
-    .support-table {
-      width: 100%; border-collapse: collapse; font-size: 13px;
-    }
-    .support-table th {
-      text-align: left; padding: 9px 14px;
-      font-size: 11px; font-weight: 600; color: var(--text-secondary);
-      text-transform: uppercase; letter-spacing: .05em;
-      border-bottom: 1px solid var(--border-subtle);
-      background: var(--bg-subtle);
-    }
-    .support-table td {
-      padding: 10px 14px;
-      border-bottom: 1px solid var(--border-subtle);
-      color: var(--text-primary);
-      vertical-align: middle;
-    }
-    .support-table tbody tr:last-child td { border-bottom: none; }
-    .support-table tbody tr:hover td { background: #fafafa; }
     .support-not-found {
       text-align: center;
       padding: 48px 20px;
@@ -1705,37 +1616,6 @@
     @keyframes spin { to { transform: rotate(360deg); } }
 
     /* ── Audit Log ── */
-    .ledger-table-wrap {
-      background: var(--bg-surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      overflow: hidden;
-    }
-    .ledger-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 12px;
-    }
-    .ledger-table th {
-      background: var(--bg-card);
-      padding: 10px 14px;
-      text-align: left;
-      font-size: 11px;
-      font-weight: 700;
-      color: #64748b;
-      text-transform: uppercase;
-      letter-spacing: .05em;
-      border-bottom: 1px solid var(--border);
-      white-space: nowrap;
-    }
-    .ledger-table td {
-      padding: 10px 14px;
-      border-bottom: 1px solid var(--border);
-      color: var(--text-primary);
-      vertical-align: middle;
-    }
-    .ledger-table tr:last-child td { border-bottom: none; }
-    .ledger-table tr:hover td { background: var(--bg-card); }
     .ledger-action-pill {
       display: inline-block;
       padding: 2px 9px;
@@ -2064,73 +1944,14 @@
     .toast.show    { display: flex; }
 
     /* ── Revenue ── */
-    .rev-kpi-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 16px;
-      margin-bottom: 28px;
-    }
-    @media (max-width: 760px) { .rev-kpi-grid { grid-template-columns: 1fr; } }
     .rev-kpi-card {
-      background: var(--bg-surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 20px 22px;
       display: flex;
       flex-direction: column;
       gap: 6px;
     }
-    .rev-kpi-label {
-      font-size: 11px;
-      font-weight: 700;
-      color: #64748b;
-      text-transform: uppercase;
-      letter-spacing: .05em;
-    }
-    .rev-kpi-value {
-      font-size: 28px;
-      font-weight: 800;
-      color: var(--text-primary);
-      line-height: 1.1;
-    }
-    .rev-kpi-sub {
-      font-size: 11px;
-      color: #94a3b8;
-      margin-top: 2px;
-    }
+    .rev-kpi-sub { margin-top: 2px; }
     .rev-kpi-card.highlight { border-color: #7c3aed; }
     .rev-kpi-card.highlight .rev-kpi-value { color: #7c3aed; }
-    .rev-perf-table-wrap {
-      background: var(--bg-surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      overflow: hidden;
-    }
-    .rev-perf-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 13px;
-    }
-    .rev-perf-table th {
-      background: var(--bg-card);
-      padding: 11px 16px;
-      text-align: left;
-      font-size: 11px;
-      font-weight: 700;
-      color: #64748b;
-      text-transform: uppercase;
-      letter-spacing: .05em;
-      border-bottom: 1px solid var(--border);
-      white-space: nowrap;
-    }
-    .rev-perf-table td {
-      padding: 11px 16px;
-      border-bottom: 1px solid var(--border);
-      color: var(--text-primary);
-      vertical-align: middle;
-    }
-    .rev-perf-table tr:last-child td { border-bottom: none; }
-    .rev-perf-table tr:hover td { background: var(--bg-card); }
     .rev-clicks-bar-wrap {
       display: flex;
       align-items: center;
@@ -2158,18 +1979,7 @@
     .rev-verify-btn:hover { border-color: #10b981; color: #10b981; }
 
     /* ── Shoe Lifespan (Graveyard) ── */
-    .grave-kpi-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 16px;
-      margin-bottom: 28px;
-    }
-    @media (max-width: 760px) { .grave-kpi-grid { grid-template-columns: 1fr; } }
     .grave-kpi-card {
-      background: var(--bg-surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 20px 22px;
       display: flex;
       flex-direction: column;
       gap: 6px;
@@ -2178,51 +1988,7 @@
     .grave-kpi-card.green .grave-kpi-value  { color: #10b981; }
     .grave-kpi-card.red    { border-color: #ef4444; }
     .grave-kpi-card.red   .grave-kpi-value  { color: #ef4444; }
-    .grave-kpi-label {
-      font-size: 11px;
-      font-weight: 700;
-      color: #64748b;
-      text-transform: uppercase;
-      letter-spacing: .05em;
-    }
-    .grave-kpi-value {
-      font-size: 28px;
-      font-weight: 800;
-      color: var(--text-primary);
-      line-height: 1.1;
-    }
-    .grave-kpi-sub { font-size: 11px; color: #94a3b8; margin-top: 2px; }
-    .grave-table-wrap {
-      background: var(--bg-surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      overflow: hidden;
-    }
-    .grave-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 13px;
-    }
-    .grave-table th {
-      background: var(--bg-card);
-      padding: 11px 16px;
-      text-align: left;
-      font-size: 11px;
-      font-weight: 700;
-      color: #64748b;
-      text-transform: uppercase;
-      letter-spacing: .05em;
-      border-bottom: 1px solid var(--border);
-      white-space: nowrap;
-    }
-    .grave-table td {
-      padding: 11px 16px;
-      border-bottom: 1px solid var(--border);
-      color: var(--text-primary);
-      vertical-align: middle;
-    }
-    .grave-table tr:last-child td { border-bottom: none; }
-    .grave-table tr:hover td { background: var(--bg-card); }
+    .grave-kpi-sub { margin-top: 2px; }
     .grave-bar-track {
       height: 8px;
       background: var(--bg-card);
@@ -2284,52 +2050,9 @@
     }
     .cohort-export-btn {
       margin-left: auto;
-      padding: 8px 18px;
-      background: #10b981;
-      color: #fff;
-      border: none;
-      border-radius: 9px;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-      white-space: nowrap;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-    .cohort-export-btn:hover { background: #059669; }
-    .cohort-export-btn:disabled { background: #334155; color: #64748b; cursor: not-allowed; }
-    .cohort-table-wrap {
-      background: var(--bg-surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      overflow: hidden;
-    }
-    .cohort-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 13px;
-    }
-    .cohort-table th {
-      background: var(--bg-card);
-      padding: 11px 16px;
-      text-align: left;
-      font-size: 11px;
-      font-weight: 700;
-      color: #64748b;
-      text-transform: uppercase;
-      letter-spacing: .05em;
-      border-bottom: 1px solid var(--border);
       white-space: nowrap;
     }
-    .cohort-table td {
-      padding: 11px 16px;
-      border-bottom: 1px solid var(--border);
-      color: var(--text-primary);
-      vertical-align: middle;
-    }
-    .cohort-table tr:last-child td { border-bottom: none; }
-    .cohort-table tr:hover td { background: var(--bg-card); }
+    .cohort-export-btn:disabled { background: #334155; border-color: #334155; color: #64748b; cursor: not-allowed; }
     .cohort-shoe-pill {
       display: inline-flex;
       align-items: center;
@@ -2883,9 +2606,9 @@
     .cs-copy-btn:hover { border-color: #f97316; color: #ea580c; }
     .cs-pitch-text { width: 100%; min-height: 110px; resize: vertical; padding: 10px 12px; border: 1px solid var(--border); border-radius: 8px; font: inherit; font-size: 13px; line-height: 1.5; background: var(--input-bg, var(--bg-card)); color: var(--text-primary); box-sizing: border-box; }
     .cs-actions { display: flex; gap: 10px; flex-wrap: wrap; }
-    .cs-btn { display: inline-flex; align-items: center; gap: 6px; padding: 9px 16px; border-radius: 8px; border: 1px solid var(--border); font-size: 12px; font-weight: 700; cursor: pointer; background: var(--bg-card); color: var(--text-secondary); transition: all .15s; }
+    .cs-btn { color: var(--text-secondary); }
     .cs-btn-primary { background: #f97316; border-color: #f97316; color: #fff; }
-    .cs-btn-primary:hover { background: #ea580c; }
+    .cs-btn-primary:hover { background: #ea580c; border-color: #ea580c; color: #fff; }
     .cs-btn-claim { border-color: #22c55e; color: #16a34a; }
     .cs-btn-claim:hover { background: rgba(34,197,94,.08); }
     .cs-btn-dismiss { border-color: #cbd5e1; color: #64748b; }
@@ -3051,8 +2774,8 @@
               <input type="checkbox" id="auto-refresh-cb" onchange="toggleAutoRefresh(this.checked)">
               Auto
             </label>
-            <button class="batch-btn" style="flex:none;width:auto;padding:8px 16px" onclick="loadTelemetry(true)">&#x1F504; Refresh</button>
-            <button class="batch-btn" style="flex:none;width:auto;padding:8px 16px;font-size:11px" onclick="exportPulseToCSV()" title="Export metrics to CSV"><i data-lucide="download"></i> CSV</button>
+            <button class="batch-btn" onclick="loadTelemetry(true)">&#x1F504; Refresh</button>
+            <button class="batch-btn" onclick="exportPulseToCSV()" title="Export metrics to CSV"><i data-lucide="download"></i> CSV</button>
           </div>
         </div>
 
@@ -3345,7 +3068,7 @@
           <span id="batch-sel-count">0 selected</span>
           <button class="batch-approve-btn" onclick="batchApproveSelected()"><i data-lucide="check"></i> Approve Selected</button>
           <button class="batch-reject-btn" onclick="batchRejectSelected()"><i data-lucide="x"></i> Reject Selected</button>
-          <button class="batch-btn" style="flex:none;width:auto;padding:4px 10px;font-size:11px" onclick="deselectAllShoes()">Deselect All</button>
+          <button class="batch-btn" onclick="deselectAllShoes()">Deselect All</button>
         </div>
 
         <div id="shoe-list" class="shoe-list">
@@ -3361,7 +3084,7 @@
         <div class="view-header">
           <h2><i data-lucide="send"></i> Creator Seeding <span class="badge" id="cs-pending-badge">0 pending</span></h2>
           <div style="display:flex;align-items:center;gap:10px;margin-left:auto">
-            <button class="batch-btn" style="flex:none;width:auto;padding:8px 16px" onclick="loadCreatorLeads(true)"><i data-lucide="refresh-cw"></i> Refresh</button>
+            <button class="batch-btn" onclick="loadCreatorLeads(true)"><i data-lucide="refresh-cw"></i> Refresh</button>
             <button class="deal-btn-primary" style="flex:none" onclick="csManualOpen()"><i data-lucide="user-plus"></i> Add Creator</button>
           </div>
         </div>
@@ -3471,7 +3194,7 @@
       <div id="view-consensus-manager" class="view">
         <div class="view-header">
           <h2><i data-lucide="bar-chart-2"></i> Consensus Leaderboard <span style="font-size:12px;color:var(--text-muted);font-weight:400">powers /shoes — edits apply across creator rotations</span></h2>
-          <button class="batch-btn" style="flex:none;width:auto;padding:8px 16px" onclick="loadConsensusAdmin(true)"><i data-lucide="refresh-cw"></i> Refresh</button>
+          <button class="batch-btn" onclick="loadConsensusAdmin(true)"><i data-lucide="refresh-cw"></i> Refresh</button>
         </div>
         <div id="cga-kpis" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px"></div>
         <input class="cs-input" id="cga-search" placeholder="Search brand or model…" oninput="cgaRender()" style="max-width:320px;margin-bottom:12px">
@@ -3594,8 +3317,8 @@
         <div class="view-header">
           <h2><i data-lucide="skull"></i> Shoe Lifespan <span class="badge" id="grave-model-count" style="background:#64748b;">—</span></h2>
           <div style="display:flex;gap:8px">
-            <button class="batch-btn" style="flex:none;width:auto;padding:8px 16px" onclick="loadLifespanInsights()"><i data-lucide="refresh-cw"></i> Refresh</button>
-            <button class="batch-btn" style="flex:none;width:auto;padding:8px 16px;font-size:11px" onclick="exportTableToCSV('grave-table','lifespan-insights.csv')" title="Export to CSV"><i data-lucide="download"></i> CSV</button>
+            <button class="batch-btn" onclick="loadLifespanInsights()"><i data-lucide="refresh-cw"></i> Refresh</button>
+            <button class="batch-btn" onclick="exportTableToCSV('grave-table','lifespan-insights.csv')" title="Export to CSV"><i data-lucide="download"></i> CSV</button>
           </div>
         </div>
 
@@ -3652,8 +3375,8 @@
         <div class="view-header">
           <h2><i data-lucide="dollar-sign"></i> Revenue</h2>
           <div style="display:flex;gap:8px">
-            <button class="batch-btn" style="flex:none;width:auto;padding:8px 16px" onclick="loadRevenueAnalytics()"><i data-lucide="refresh-cw"></i> Refresh</button>
-            <button class="batch-btn" style="flex:none;width:auto;padding:8px 16px;font-size:11px" onclick="exportTableToCSV('rev-perf-table','revenue-performance.csv')" title="Export to CSV"><i data-lucide="download"></i> CSV</button>
+            <button class="batch-btn" onclick="loadRevenueAnalytics()"><i data-lucide="refresh-cw"></i> Refresh</button>
+            <button class="batch-btn" onclick="exportTableToCSV('rev-perf-table','revenue-performance.csv')" title="Export to CSV"><i data-lucide="download"></i> CSV</button>
           </div>
         </div>
 
