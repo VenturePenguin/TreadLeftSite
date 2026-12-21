@@ -3180,7 +3180,7 @@
         </div>
 
         <!-- ── SYNC HEALTH TIMELINE ───────────────────────────────── -->
-        <div class="pulse-section-label">Sync Health (last 24h)</div>
+        <div class="pulse-section-label" style="display:flex;justify-content:space-between;align-items:center;"><span>Sync Health (last 24h)</span><span id="sync-health-pill" style="display:none;font-size:11px;font-weight:600;padding:2px 10px;border-radius:999px;background:var(--bg-surface);border:1px solid var(--border);color:var(--text-muted);letter-spacing:0;"></span></div>
         <div class="growth-chart-card">
           <canvas id="chart-sync-health" height="160"></canvas>
         </div>
@@ -7883,6 +7883,12 @@
       const labels = daily.map(d => d.date ? new Date(d.date).toLocaleDateString(undefined, { month: 'short', day: 'numeric' }) : '');
       const users = daily.map(d => d.total_users || 0);
       const lockers = daily.map(d => d.total_lockers || 0);
+      // Prefer server-computed daily counts (accurate for day 1); fall back to diffing cumulative lines
+      const newUsers = daily.map((d, i) => d.new_users != null ? d.new_users : (i === 0 ? 0 : Math.max(0, users[i] - users[i - 1])));
+      const newLockers = daily.map((d, i) => d.new_lockers != null ? d.new_lockers : (i === 0 ? 0 : Math.max(0, lockers[i] - lockers[i - 1])));
+      const userDelta = users[users.length - 1] - users[0];
+      const lockerDelta = lockers[lockers.length - 1] - lockers[0];
+      const fmtDelta = n => (n >= 0 ? '+' : '') + n;
       const ctx = document.getElementById('chart-user-growth');
       if (!ctx) return;
       if (chartUserGrowth) chartUserGrowth.destroy();
@@ -7891,14 +7897,31 @@
         data: {
           labels,
           datasets: [
-            { label: 'Total Users', data: users, borderColor: '#10b981', backgroundColor: 'rgba(16,185,129,.08)', fill: true, tension: .3, pointRadius: 0 },
-            { label: 'Active Lockers', data: lockers, borderColor: '#6366f1', backgroundColor: 'rgba(99,102,241,.08)', fill: true, tension: .3, pointRadius: 0 },
+            { label: `Total Users: ${users[users.length - 1]} (${fmtDelta(userDelta)})`, data: users, borderColor: '#10b981', backgroundColor: 'rgba(16,185,129,.08)', fill: true, tension: .3, pointRadius: 0, yAxisID: 'y' },
+            { label: `Active Lockers: ${lockers[lockers.length - 1]} (${fmtDelta(lockerDelta)})`, data: lockers, borderColor: '#6366f1', backgroundColor: 'rgba(99,102,241,.08)', fill: true, tension: .3, pointRadius: 0, yAxisID: 'y' },
+            { label: 'New users/day', data: newUsers, type: 'bar', backgroundColor: 'rgba(16,185,129,.35)', borderRadius: 2, yAxisID: 'y2', order: 3 },
+            { label: 'New lockers/day', data: newLockers, type: 'bar', backgroundColor: 'rgba(99,102,241,.25)', borderRadius: 2, yAxisID: 'y2', order: 4 },
           ]
         },
         options: {
           responsive: true, maintainAspectRatio: false,
-          plugins: { legend: { position: 'top', labels: { boxWidth: 12, font: { size: 11 } } } },
-          scales: { x: { ticks: { maxTicksToSkip: 6, font: { size: 10 } } }, y: { beginAtZero: false, ticks: { font: { size: 10 } } } }
+          plugins: {
+            legend: { position: 'top', labels: { boxWidth: 12, font: { size: 11 } } },
+            tooltip: {
+              callbacks: {
+                label: (item) => {
+                  if (item.dataset.type === 'bar') return `${item.dataset.label}: +${item.parsed.y}`;
+                  const arr = item.dataset.yAxisID === 'y' && item.datasetIndex === 0 ? newUsers : newLockers;
+                  return `${item.dataset.label.replace(/: .*/, '')}: ${item.parsed.y} (+${arr[item.dataIndex] || 0} today)`;
+                }
+              }
+            }
+          },
+          scales: {
+            x: { ticks: { maxTicksToSkip: 6, font: { size: 10 } } },
+            y: { beginAtZero: false, ticks: { font: { size: 10 } } },
+            y2: { position: 'right', beginAtZero: true, ticks: { precision: 0, font: { size: 9 }, color: '#94a3b8' }, grid: { drawOnChartArea: false } }
+          }
         }
       });
       // Also render sparklines from this data
@@ -7909,7 +7932,47 @@
     function renderRetentionChart(daily) {
       if (!daily || daily.length === 0) return;
       const labels = daily.map(d => d.date ? new Date(d.date).toLocaleDateString(undefined, { month: 'short', day: 'numeric' }) : '');
-      const retention = daily.map(d => d.retention_7d || 0);
+      const hasCohortStats = daily.some(d => d.cohort_size != null);
+      // Preserve NULL as "no cohort" (no bar); only fall back to 0-coercion for the legacy RPC shape
+      const retention = daily.map(d => d.retention_7d != null ? d.retention_7d : (hasCohortStats ? null : 0));
+      const cohortOf = i => daily[i] && daily[i].cohort_size != null ? daily[i].cohort_size : null;
+      const retainedOf = i => daily[i] && daily[i].retained_count != null ? daily[i].retained_count : null;
+      // Weighted average across non-empty cohort days (simple mean of non-null as fallback)
+      let avgRetention = null;
+      if (hasCohortStats) {
+        let cs = 0, rc = 0;
+        daily.forEach(d => { if (d.cohort_size > 0) { cs += d.cohort_size; rc += d.retained_count || 0; } });
+        if (cs > 0) avgRetention = Math.round(rc / cs * 1000) / 10;
+      } else {
+        const vals = retention.filter(v => v != null);
+        if (vals.length) avgRetention = Math.round(vals.reduce((a, b) => a + b, 0) / vals.length * 10) / 10;
+      }
+      const avgLinePlugin = {
+        id: 'retentionAvgLine',
+        afterDatasetsDraw(chart) {
+          if (avgRetention == null) return;
+          const yScale = chart.scales.y;
+          if (!yScale) return;
+          const y = yScale.getPixelForValue(avgRetention);
+          const area = chart.chartArea;
+          if (!area) return;
+          const c = chart.ctx;
+          c.save();
+          c.strokeStyle = 'rgba(100,116,139,.55)';
+          c.lineWidth = 1;
+          c.setLineDash([5, 4]);
+          c.beginPath();
+          c.moveTo(area.left, y);
+          c.lineTo(area.right, y);
+          c.stroke();
+          c.setLineDash([]);
+          c.fillStyle = 'rgba(100,116,139,.9)';
+          c.font = '10px sans-serif';
+          c.textAlign = 'right';
+          c.fillText(`30d avg: ${avgRetention}%`, area.right - 4, y - 4);
+          c.restore();
+        }
+      };
       const ctx = document.getElementById('chart-retention-trend');
       if (!ctx) return;
       if (chartRetention) chartRetention.destroy();
@@ -7917,21 +7980,86 @@
         type: 'bar',
         data: {
           labels,
-          datasets: [{ label: '7-Day Retention %', data: retention, backgroundColor: '#14b8a6', borderRadius: 3 }]
+          datasets: [{
+            label: '7-Day Retention %',
+            data: retention,
+            backgroundColor: (item) => {
+              const cs = cohortOf(item.dataIndex);
+              return cs != null && cs < 3 ? 'rgba(20,184,166,.3)' : '#14b8a6';
+            },
+            borderRadius: 3
+          }]
         },
         options: {
           responsive: true, maintainAspectRatio: false,
-          plugins: { legend: { display: false } },
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                label: (item) => {
+                  const v = retention[item.dataIndex];
+                  if (v == null) return 'No signups in cohort window';
+                  const cs = cohortOf(item.dataIndex), rc = retainedOf(item.dataIndex);
+                  if (cs != null && rc != null) {
+                    return `${v}% — ${rc} of ${cs} users${cs < 3 ? ' (low sample)' : ''}`;
+                  }
+                  return `${v}%`;
+                }
+              }
+            }
+          },
           scales: { x: { ticks: { maxTicksToSkip: 6, font: { size: 10 } } }, y: { beginAtZero: true, max: 100, ticks: { font: { size: 10 }, callback: v => v + '%' } } }
-        }
+        },
+        plugins: [avgLinePlugin]
       });
     }
 
     function renderSyncHealthChart(hourly) {
       if (!hourly || hourly.length === 0) return;
-      const labels = hourly.map(h => h.hour != null ? h.hour + ':00' : '');
+      // New shape: bucket_hour timestamptz covering a rolling trailing 24h (oldest → newest).
+      // Legacy shape: integer hour 0-23 for the fixed UTC calendar day.
+      const rolling = hourly[0] && hourly[0].bucket_hour != null;
+      const bucketDates = rolling ? hourly.map(h => new Date(h.bucket_hour)) : null;
+      const labels = rolling
+        ? bucketDates.map(d => d.getUTCHours() + ':00')
+        : hourly.map(h => h.hour != null ? h.hour + ':00' : '');
       const success = hourly.map(h => h.success || 0);
       const failed = hourly.map(h => h.failed || 0);
+      // Index of the first 00:00 UTC bucket — the midnight divider position
+      const midnightIdx = rolling ? bucketDates.findIndex(d => d.getUTCHours() === 0) : -1;
+      const midnightPlugin = {
+        id: 'syncMidnightDivider',
+        afterDatasetsDraw(chart) {
+          if (midnightIdx < 0) return;
+          const xScale = chart.scales.x;
+          const area = chart.chartArea;
+          if (!xScale || !area) return;
+          const x = xScale.getPixelForValue(midnightIdx);
+          const c = chart.ctx;
+          c.save();
+          c.strokeStyle = 'rgba(100,116,139,.5)';
+          c.lineWidth = 1;
+          c.setLineDash([4, 4]);
+          c.beginPath();
+          c.moveTo(x, area.top);
+          c.lineTo(x, area.bottom);
+          c.stroke();
+          c.setLineDash([]);
+          c.fillStyle = 'rgba(100,116,139,.9)';
+          c.font = '9px sans-serif';
+          c.textAlign = 'left';
+          c.fillText('00:00 UTC', x + 3, area.top + 9);
+          c.restore();
+        }
+      };
+      // Summary pill in the card header
+      const totalOk = success.reduce((a, b) => a + b, 0);
+      const totalFail = failed.reduce((a, b) => a + b, 0);
+      const pill = document.getElementById('sync-health-pill');
+      if (pill) {
+        pill.style.display = '';
+        pill.innerHTML = `${totalOk} synced • <span style="color:${totalFail > 0 ? '#ef4444' : 'inherit'};font-weight:${totalFail > 0 ? '700' : '400'}">${totalFail} failed</span>`;
+      }
       const ctx = document.getElementById('chart-sync-health');
       if (!ctx) return;
       if (chartSyncHealth) chartSyncHealth.destroy();
@@ -7944,6 +8072,7 @@
             { label: 'Failed', data: failed, backgroundColor: '#ef4444', borderRadius: 2 },
           ]
         },
+        plugins: [midnightPlugin],
         options: {
           responsive: true, maintainAspectRatio: false,
           plugins: { legend: { position: 'top', labels: { boxWidth: 12, font: { size: 11 } } } },
