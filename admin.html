@@ -7773,6 +7773,7 @@
     /* Keyboard activation for clickable divs (pulse cards, sidebar section labels) */
     document.addEventListener('keydown', e => {
       if (e.key !== 'Enter' && e.key !== ' ') return;
+      if (e.repeat) return;
       const t = e.target;
       if (!(t instanceof Element)) return;
       if (!/^(DIV|SPAN)$/.test(t.tagName)) return;
