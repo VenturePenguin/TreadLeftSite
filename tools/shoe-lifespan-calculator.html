@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Running Shoe Lifespan Calculator — How Many Miles Will Your Shoes Last? | TreadLeft</title>
-    <meta name="description" content="Free running shoe lifespan calculator. Estimate exactly how many km or miles your trainers, carbon race shoes or trail shoes will last — based on your weight, surface, mileage and rotation — plus your projected retirement date.">
+    <meta name="description" content="Personalized running shoe lifespan in km and miles — adjusted for your weight, surface and midsole foam, with a projected retirement date. Free calculator, plus automatic mileage tracking via Strava and Apple Health.">
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="https://www.treadleft.app/tools/shoe-lifespan-calculator">
     <meta property="og:type" content="website">
@@ -44,23 +44,28 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "How many miles do running shoes last?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Most running shoes last 300–500 miles (500–800 km). Durable daily trainers sit at the top of that range, tempo shoes fade around 250–370 miles (400–600 km), and carbon-plated race shoes lose their edge after just 150–220 miles (240–350 km) even when they still look new. Heavier runners and rough surfaces shorten lifespan; rotating two or more pairs extends it." }
+          "name": "How many km / miles do running shoes last?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Most running shoes last somewhere between 300 and 800 km (roughly 200–500 miles) — a span so wide that fixed cutoffs like 'replace at 500 km' fail most runners. Durable daily trainers and max-cushion shoes sit at the top of the range (500–800 km / 310–500 mi), tempo shoes fade around 400–600 km (250–370 mi), and carbon-plated race shoes lose their edge after just 240–350 km (150–220 mi) even when they still look new. Your weight, surface, foam type and rotation decide where you land." }
         },
         {
           "@type": "Question",
-          "name": "When should you replace carbon race shoes?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Replace carbon race shoes after roughly 150–220 miles (240–350 km) of use. PEBA superfoams lose measurable energy return long before the outsole shows wear, so the shoe can look brand new while feeling flat. Many runners reserve a fresh pair for goal races and retire older pairs to workout duty." }
+          "name": "How does body weight change running shoe lifespan?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Heavier runners load the midsole with more force per step, so foam compresses and permanently packs out sooner. Using the 75 kg baseline: a 90 kg runner can expect roughly 6% fewer kilometres from the same shoe, and at 105–115+ kg the penalty reaches 12–16%. Lighter runners regularly exceed the top of published ranges." }
         },
         {
           "@type": "Question",
-          "name": "Does rotating running shoes make them last longer?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Yes. Midsole foam compresses during a run and needs roughly 24–48 hours to fully decompress. Running in the same pair every day means the foam never fully recovers, accelerating permanent compression. Rotating two or three pairs lets each midsole recover fully between uses and can extend total lifespan by around 10%, besides spreading impact stress across different muscle groups." }
+          "name": "How do road, trail and treadmill surfaces affect midsole wear?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Road is the baseline. Treadmill running extends lifespan by around 10% because the belt is consistent, clean and low-abrasion. Mixed terrain costs about 5%, and technical trail about 15%: abrasive rock, mud and water attack the outsole lugs and upper mesh, so trail shoes often die structurally before their foam does." }
         },
         {
           "@type": "Question",
-          "name": "Does runner weight affect how long shoes last?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Yes. Heavier runners load the midsole with more force per step, so foam compresses and permanently packs out sooner. As a rule of thumb, a runner well above 75 kg can expect a noticeably shorter lifespan from the same shoe, while lighter runners often exceed the upper end of published ranges — one reason mileage ranges are always given as a span rather than a single number." }
+          "name": "How do different midsole foams (EVA vs. PEBA / superfoams) compare for durability?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Standard compression-moulded EVA packs out permanently by roughly 500–750 km. PEBA-based superfoams in carbon race shoes deliver unmatched energy return but lose measurable pop within 240–350 km — the shoe looks new while feeling flat. Modern supercritical TPU and PEBA-blend trainer foams are the durability sweet spot, routinely resisting compression past 650–800 km. A 24–48 hour foam recovery window between runs extends life, so rotating pairs earns roughly 10% more mileage." }
+        },
+        {
+          "@type": "Question",
+          "name": "How can I automatically track running shoe mileage instead of calculating manually?",
+          "acceptedAnswer": { "@type": "Answer", "text": "TreadLeft syncs your runs automatically from Strava and Apple Health, assigns every kilometre to the exact shoe you wore, and tracks foam recovery windows between sessions — so you get a retirement alert based on real wear data instead of a calendar reminder or a guess. It is free on iOS and Android." }
         }
       ]
     }
@@ -149,11 +154,11 @@
     <!-- NAV:END -->
 
 
-    <main class="pt-32 pb-24">
+    <main class="pt-24 md:pt-32 pb-24">
         <div class="container mx-auto px-6 max-w-4xl">
             <p class="text-xs font-bold uppercase tracking-wider text-brand-orange mb-3">Free Runner Tool</p>
-            <h1 class="text-3xl md:text-5xl font-extrabold tracking-tight mb-4">Running Shoe Lifespan Calculator</h1>
-            <p class="text-lg text-brand-slate mb-10 max-w-2xl">How many miles will <em>your</em> shoes actually last? Adjusted for your weight, surface and rotation — not just the box-average 300–500 mile rule.</p>
+            <h1 class="text-3xl md:text-5xl font-extrabold tracking-tight mb-3 md:mb-4">Running Shoe Lifespan Calculator</h1>
+            <p class="text-base md:text-lg text-brand-slate mb-6 md:mb-10 max-w-2xl">How many miles will <em>your</em> shoes actually last? Adjusted for your weight, surface and rotation — not just the box-average 300–500 mile rule.</p>
 
             <div class="grid lg:grid-cols-2 gap-6 items-start">
                 <!-- INPUTS -->
@@ -169,8 +174,8 @@
                             <div class="flex items-center gap-2 text-xs">
                                 <span id="weight-value" class="font-bold text-brand-navy text-sm">75 kg</span>
                                 <div class="flex rounded-full border border-brand-border overflow-hidden">
-                                    <button type="button" id="weight-unit-kg" class="px-2 py-0.5 font-semibold bg-brand-navy text-white">kg</button>
-                                    <button type="button" id="weight-unit-lbs" class="px-2 py-0.5 font-semibold bg-white text-brand-slate">lbs</button>
+                                    <button type="button" id="weight-unit-kg" class="px-3 py-1.5 md:px-2 md:py-0.5 font-semibold bg-brand-navy text-white">kg</button>
+                                    <button type="button" id="weight-unit-lbs" class="px-3 py-1.5 md:px-2 md:py-0.5 font-semibold bg-white text-brand-slate">lbs</button>
                                 </div>
                             </div>
                         </div>
@@ -189,8 +194,8 @@
                             <div class="flex items-center gap-2 text-xs">
                                 <span id="mileage-value" class="font-bold text-brand-navy text-sm">40 km</span>
                                 <div class="flex rounded-full border border-brand-border overflow-hidden">
-                                    <button type="button" id="mileage-unit-km" class="px-2 py-0.5 font-semibold bg-brand-navy text-white">km</button>
-                                    <button type="button" id="mileage-unit-mi" class="px-2 py-0.5 font-semibold bg-white text-brand-slate">mi</button>
+                                    <button type="button" id="mileage-unit-km" class="px-3 py-1.5 md:px-2 md:py-0.5 font-semibold bg-brand-navy text-white">km</button>
+                                    <button type="button" id="mileage-unit-mi" class="px-3 py-1.5 md:px-2 md:py-0.5 font-semibold bg-white text-brand-slate">mi</button>
                                 </div>
                             </div>
                         </div>
@@ -226,13 +231,26 @@
                         <div class="flex items-start gap-3">
                             <i data-lucide="smartphone" class="w-6 h-6 text-brand-orange shrink-0 mt-0.5" aria-hidden="true"></i>
                             <div>
-                                <h2 class="font-bold text-brand-navy mb-1">Track this exact mileage automatically</h2>
-                                <p class="text-sm text-brand-slate mb-4">TreadLeft syncs with Strava &amp; Apple Health and counts every kilometre on every pair — so you retire shoes on data, not guesswork. Free download.</p>
+                                <h2 class="font-bold text-brand-navy mb-1">Want automatic tracking instead of manual math?</h2>
+                                <p class="text-sm text-brand-slate mb-4">TreadLeft tracks True Wear straight from Strava &amp; Apple Health — every kilometre on every pair, with foam-recovery and retirement alerts built in. Free on iOS &amp; Android.</p>
                                 <div class="flex gap-2 flex-wrap">
                                     <a href="https://apps.apple.com/app/treadleft/id6756678478" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 px-4 py-2 bg-brand-navy text-white text-xs font-bold rounded-full hover:bg-slate-800 transition" data-cta="app_store_click" data-cta-location="lifespan_tool">App Store</a>
                                     <a href="https://play.google.com/store/apps/details?id=com.davidburns.treadleftapp&pcampaignid=web_share" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 px-4 py-2 bg-white border-2 border-brand-border text-brand-navy text-xs font-bold rounded-full hover:border-brand-orange transition" data-cta="google_play_click" data-cta-location="lifespan_tool">Google Play</a>
                                 </div>
                             </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white border border-brand-border rounded-3xl p-6">
+                        <h2 class="font-bold text-brand-navy mb-1 text-sm uppercase tracking-wider">Real-world durability data</h2>
+                        <p class="text-sm text-brand-slate mb-4">See how long popular shoes actually last in creator rotations — tracked mileage and true cost per km, not marketing copy.</p>
+                        <div class="flex flex-wrap gap-2">
+                            <a href="/shoes" class="inline-flex items-center px-3.5 py-2 bg-brand-orange text-white text-xs font-bold rounded-full hover:bg-orange-600 transition">Shoe durability leaderboard</a>
+                            <a href="/shoes?brand=Nike" class="inline-flex items-center px-3 py-2 bg-white border border-brand-border text-brand-navy text-xs font-semibold rounded-full hover:border-brand-orange transition">Nike</a>
+                            <a href="/shoes?brand=Adidas" class="inline-flex items-center px-3 py-2 bg-white border border-brand-border text-brand-navy text-xs font-semibold rounded-full hover:border-brand-orange transition">Adidas</a>
+                            <a href="/shoes?brand=Asics" class="inline-flex items-center px-3 py-2 bg-white border border-brand-border text-brand-navy text-xs font-semibold rounded-full hover:border-brand-orange transition">Asics</a>
+                            <a href="/shoes?brand=Hoka" class="inline-flex items-center px-3 py-2 bg-white border border-brand-border text-brand-navy text-xs font-semibold rounded-full hover:border-brand-orange transition">Hoka</a>
+                            <a href="/shoes?brand=Brooks" class="inline-flex items-center px-3 py-2 bg-white border border-brand-border text-brand-navy text-xs font-semibold rounded-full hover:border-brand-orange transition">Brooks</a>
                         </div>
                     </div>
                 </div>
@@ -262,23 +280,44 @@
                     </table>
                 </div>
 
+                <h2 class="text-2xl font-extrabold tracking-tight mt-12 mb-2">How runner weight, surface &amp; midsole foam affect shoe lifespan</h2>
+                <p class="text-brand-slate mb-6">The 300–500 mile rule assumes an average runner on average ground. Three factors move your real number most:</p>
+                <div class="grid md:grid-cols-3 gap-5 mb-4">
+                    <div class="border border-brand-border rounded-2xl p-5">
+                        <h3 class="font-bold text-brand-navy text-sm uppercase tracking-wider mb-2">Runner weight</h3>
+                        <p class="text-brand-slate text-sm leading-relaxed">Foam compression load scales with body mass — roughly <span class="font-semibold text-brand-navy">0.4% of lifespan per kg</span> away from the 75 kg baseline. A 90 kg runner loses ~6%; at 115 kg the same shoe can wear out ~16% sooner. Lighter runners often exceed published ranges.</p>
+                    </div>
+                    <div class="border border-brand-border rounded-2xl p-5">
+                        <h3 class="font-bold text-brand-navy text-sm uppercase tracking-wider mb-2">Surface</h3>
+                        <p class="text-brand-slate text-sm leading-relaxed">Treadmill belts are low-abrasion and controlled — worth about <span class="font-semibold text-brand-navy">+10%</span> lifespan. Mixed terrain costs ~5%, and technical trail ~15% through abrasion, water exposure and upper damage, even when the foam itself survives.</p>
+                    </div>
+                    <div class="border border-brand-border rounded-2xl p-5">
+                        <h3 class="font-bold text-brand-navy text-sm uppercase tracking-wider mb-2">Midsole foam</h3>
+                        <p class="text-brand-slate text-sm leading-relaxed">Traditional EVA compresses permanently by ~500–750 km. PEBA superfoams deliver huge energy return but lose their pop as early as 200–350 km in race shoes. Supercritical TPU/PEBA trainer blends resist pack-out longest of all.</p>
+                    </div>
+                </div>
+
                 <h2 class="text-2xl font-extrabold tracking-tight mt-12 mb-6">Frequently asked questions</h2>
                 <div class="space-y-6">
                     <div>
-                        <h3 class="font-bold text-brand-navy mb-1">How many miles do running shoes last?</h3>
-                        <p class="text-brand-slate text-sm leading-relaxed">Most running shoes last 300–500 miles (500–800 km). Durable daily trainers sit at the top of that range, tempo shoes fade around 250–370 miles, and carbon-plated race shoes lose their edge after just 150–220 miles — even when they still look new. Heavier runners and rough surfaces shorten lifespan; rotating two or more pairs extends it.</p>
+                        <h3 class="font-bold text-brand-navy mb-1">How many km / miles do running shoes last?</h3>
+                        <p class="text-brand-slate text-sm leading-relaxed">Most running shoes last somewhere between 300 and 800 km (roughly 200–500 miles) — a span so wide that fixed cutoffs like "replace at 500 km" fail most runners. Durable daily trainers and max-cushion shoes sit at the top of the range (500–800 km / 310–500 mi), tempo shoes fade around 400–600 km (250–370 mi), and carbon-plated race shoes lose their edge after just 240–350 km (150–220 mi) even when they still look new. Your weight, surface, foam type and rotation decide where <em>you</em> land — which is exactly what the calculator above adjusts for.</p>
                     </div>
                     <div>
-                        <h3 class="font-bold text-brand-navy mb-1">When should you replace carbon race shoes?</h3>
-                        <p class="text-brand-slate text-sm leading-relaxed">After roughly 150–220 miles (240–350 km). PEBA superfoams lose measurable energy return long before the outsole shows wear, so a carbon shoe can look brand new while feeling flat. Many runners keep a fresh pair for goal races and retire older ones to workout duty.</p>
+                        <h3 class="font-bold text-brand-navy mb-1">How does body weight change running shoe lifespan?</h3>
+                        <p class="text-brand-slate text-sm leading-relaxed">Heavier runners load the midsole with more force per step, so foam compresses and permanently packs out sooner. Using the 75 kg baseline in our model: a 90 kg runner can expect roughly 6% fewer kilometres from the same shoe, and at 105–115+ kg the penalty reaches 12–16%. Lighter runners regularly exceed the top of published ranges. If you are a heavier runner, favouring durable daily trainers and rotating pairs matters more than any single shoe choice.</p>
                     </div>
                     <div>
-                        <h3 class="font-bold text-brand-navy mb-1">Does rotating shoes make them last longer?</h3>
-                        <p class="text-brand-slate text-sm leading-relaxed">Yes. Midsole foam compresses during a run and needs roughly 24–48 hours to fully decompress. Daily use of a single pair means the foam never fully recovers, accelerating permanent compression. Rotating two or three pairs can extend total lifespan by around 10% — and spreads impact stress across different muscle groups.</p>
+                        <h3 class="font-bold text-brand-navy mb-1">How do road, trail and treadmill surfaces affect midsole wear?</h3>
+                        <p class="text-brand-slate text-sm leading-relaxed">Road is the baseline. Treadmill running is kinder to shoes — the belt is consistent, clean and low-abrasion — extending lifespan by around 10%. Mixed terrain costs about 5%, and technical trail about 15%: abrasive rock, mud and water attack the outsole lugs and upper mesh, so trail shoes often die structurally before their foam does. If most of your miles are on a belt, fixed mileage cutoffs will retire your shoes early.</p>
                     </div>
                     <div>
-                        <h3 class="font-bold text-brand-navy mb-1">Does runner weight affect how long shoes last?</h3>
-                        <p class="text-brand-slate text-sm leading-relaxed">Yes. Heavier runners load the midsole with more force per step, so foam compresses and packs out sooner. Lighter runners often exceed the upper end of published ranges — one reason lifespan is always a span, never a single number.</p>
+                        <h3 class="font-bold text-brand-navy mb-1">How do different midsole foams (EVA vs. PEBA / superfoams) compare for durability?</h3>
+                        <p class="text-brand-slate text-sm leading-relaxed">Standard compression-moulded EVA is the durable workhorse but packs out permanently by roughly 500–750 km, losing cushioning long before it looks worn. PEBA-based superfoams in carbon race shoes deliver unmatched energy return but lose measurable pop within 240–350 km — the shoe looks new while feeling flat, which is why racers demote them to workout duty. Modern supercritical TPU and PEBA-blend trainer foams are the durability sweet spot, routinely resisting compression past 650–800 km. Whatever the foam, a 24–48 hour recovery window between runs extends life — rotating pairs earns roughly 10% more mileage.</p>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-brand-navy mb-1">How can I automatically track running shoe mileage instead of calculating manually?</h3>
+                        <p class="text-brand-slate text-sm leading-relaxed"><a href="/" class="text-brand-orange font-semibold hover:underline">TreadLeft</a> syncs your runs automatically from Strava and Apple Health, assigns every kilometre to the exact shoe you wore, and tracks foam recovery windows between sessions — so you get a retirement alert based on real wear data instead of a calendar reminder or a guess. It is free on <a href="https://apps.apple.com/app/treadleft/id6756678478" target="_blank" rel="noopener" class="text-brand-orange font-semibold hover:underline">iOS</a> and <a href="https://play.google.com/store/apps/details?id=com.davidburns.treadleftapp&pcampaignid=web_share" target="_blank" rel="noopener" class="text-brand-orange font-semibold hover:underline">Android</a>.</p>
                     </div>
                 </div>
 
@@ -389,7 +428,7 @@
       var b = document.createElement('button');
       b.type = 'button';
       b.textContent = opt.label;
-      b.className = 'pill px-3 py-1.5 text-xs font-semibold rounded-full border border-brand-border bg-white text-brand-slate';
+      b.className = 'pill px-3.5 py-2.5 md:py-1.5 text-xs font-semibold rounded-full border border-brand-border bg-white text-brand-slate';
       b.setAttribute('data-value', opt.value);
       b.addEventListener('click', function () {
         state[key] = opt.value;
